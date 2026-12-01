@@ -559,7 +559,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     <nav class="navscroll" aria-label="Parts">
       <a href="case.html">1 · Why it fails</a>
       <a href="map.html">2 · Transfer</a>
-      <a href="ladder-wide.html" aria-current="page">3 · Budget</a>
+      <a href="ladder.html" aria-current="page">3 · Budget</a>
       <a href="budget.html">4 · Our method</a>
     </nav>
     <a class="demo-tensor-link" href="tensor.html" aria-haspopup="dialog">Tensor</a>
@@ -598,7 +598,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     </section>
   </div>
   <nav class="method-nav" aria-label="Presentation steps">
-    <a id="method-back" href="ladder-wide.html">← Your budget result</a>
+    <a id="method-back" href="ladder.html">← Your budget result</a>
     <a id="method-next" href="budget.html">Open Part 4 →</a>
   </nav>
 </main>
@@ -632,7 +632,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     guess = "";
     const options = omitted(yours);
     target = options.includes("es") ? "es" : options[0];
-    back.href = "ladder-wide.html" + (requested === yours && location.hash.startsWith("#results?")
+    back.href = "ladder.html" + (requested === yours && location.hash.startsWith("#results?")
       ? location.hash : "#results?pick=" + encodeURIComponent(yours));
     next.href = data.trios[yours].part4;
     paint();

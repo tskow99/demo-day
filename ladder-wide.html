@@ -695,7 +695,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     <nav class="navscroll" aria-label="Parts">
       <a href="case.html">1 · Why it fails</a>
       <a href="map.html">2 · Transfer</a>
-      <a href="ladder-wide.html" aria-current="page">3 · Budget</a>
+      <a href="ladder.html" aria-current="page">3 · Budget</a>
       <a href="budget.html">4 · Our method</a>
     </nav>
     <a class="demo-tensor-link" href="tensor.html" aria-haspopup="dialog">Tensor</a>
@@ -808,15 +808,21 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
   const roundDelta = (a,b) => Math.round(10*(a-b))/10;
   const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "")+Math.abs(n).toFixed(1);
   const initial = () => ({mode:"choose", picks:[], prior:"", prediction:"", cover:false, expanded:false});
+  function canScore(key) {
+    if (!data.open) return Object.hasOwn(trios, key);
+    const picks = fromKey(key);
+    return picks.length === 3 && new Set(picks).size === 3 &&
+      picks.every(code => Object.hasOwn(names, code));
+  }
 
   function read() {
     const [mode,query] = location.hash.slice(1).split("?");
     if (!["choose","swap","results"].includes(mode)) return initial();
     const q=new URLSearchParams(query), picks=fromKey(q.get("pick"));
     if (new Set(picks).size !== picks.length || picks.length>3 || picks.some(c=>!Object.hasOwn(names,c))) return initial();
-    const key=keyOf(picks), prior=q.get("prior") || "";
-    if (prior && !Object.hasOwn(trios,prior)) return initial();
-    if (mode==="results" && !Object.hasOwn(trios,key)) return initial();
+    const key=keyOf(picks), priorKey=q.get("prior") || "";
+    const prior=canScore(priorKey) ? priorKey : "";
+    if (mode==="results" && !canScore(key)) return {...initial(),picks};
     if (mode==="swap" && (!prior || picks.length<2 || fromKey(prior).filter(c=>picks.includes(c)).length<2)) return initial();
     const prediction=q.get("prediction") || "";
     const cover=mode==="results" && q.get("cover")==="1";
@@ -1087,7 +1093,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
   function otherCodes() { return codes.filter(c=>!state.picks.includes(c)); }
   function ready() {
     const key=keyOf(state.picks);
-    return state.picks.length===3 && (state.mode!=="swap" || key!==state.prior);
+    return state.picks.length===3 && (data.wide || canScore(key)) && (state.mode!=="swap" || key!==state.prior);
   }
   function edit(code) {
     let picks=state.picks.filter(c=>c!==code);
@@ -1132,7 +1138,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
       : swapping ? "Test your swap, or choose a different replacement."
       : count===3 ? "Select a chosen language again to replace it."
       : data.wide ? "Every three-language combination of English, Spanish, Russian, Arabic, Chinese and Japanese was tested."
-      : "Choose the languages you would translate into.";
+      : data.open ? "Choose the languages you would translate into." : "The six languages in today’s test appear first.";
     $("catalog-toggle").textContent=state.expanded?"Show first "+preview.length:"Show all "+catalog.length+" languages";
     $("catalog-toggle").setAttribute("aria-expanded",String(state.expanded));
     $("catalog-find").hidden=!state.expanded;
@@ -1145,7 +1151,8 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     }));
     renderVote();
     $("test-choice").disabled=!ready();
-    $("test-choice").textContent=swapping?"Test the swap →":"Test my three →";
+    $("test-choice").textContent = data.open ? (swapping ? "See swap results" : "See results") :
+      (swapping ? "Test the swap →" : "Test my three →");
     $("clear-choice").textContent=swapping?"Back to last result":"Clear selection";
     $("clear-choice").disabled=!swapping && !count;
   }
@@ -1155,9 +1162,13 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     $("result-view").hidden=!result;$("choose-view").hidden=result;
     if (result) renderResults(); else renderChoices();
   }
+  function focusResult() {
+    $("result-title").focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:"instant"});
+  }
   function reveal() {
     if (!ready() || state.mode==="results") return;
-    if (!Object.hasOwn(trios,keyOf(state.picks))) {
+    if (!canScore(keyOf(state.picks))) {
       $("test-status").textContent="This combination has no recorded result. Choose another combination to test.";
       if (data.wide) {
         // Offer a measured combination that keeps as many of the audience's choices as possible.
@@ -1175,7 +1186,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
       return;
     }
     update({...state,mode:"results",cover:false},true);
-    $("result-title").focus({preventScroll:true});
+    focusResult();
     $("trio-status").textContent=resultAnnouncement();
   }
   function newRound(swap) {
@@ -1183,7 +1194,9 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     const prior=keyOf(state.picks);
     update({...initial(),mode:swap?"swap":"choose",picks:swap?[...state.picks]:[],prior},true);
     $("trio-status").textContent=swap?"Choose a selected language to replace.":"Select a new set of three languages.";
-    $("language-choices").querySelector("button:not(:disabled)").focus();
+    const firstAvailable = $("language-choices").querySelector("button:not(:disabled)") ||
+      $("selected-languages").querySelector("button:not(:disabled)");
+    if (firstAvailable) firstAvailable.focus();
   }
   $("test-choice").onclick=reveal;
   $("catalog-search").oninput=renderTiles;
@@ -1192,7 +1205,10 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
     if (state.expanded) $("catalog-search").focus();
   };
   $("clear-choice").onclick=()=>{
-    if (state.mode==="swap") update({...initial(),mode:"results",picks:fromKey(state.prior)},true);
+    if (state.mode==="swap") {
+      update({...initial(),mode:"results",picks:fromKey(state.prior)},true);
+      focusResult();
+    }
     else update({...state,picks:[],prediction:""});
   };
   $("swap").onclick=()=>newRound(true);
@@ -1203,7 +1219,7 @@ html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171
   };
   document.addEventListener("keydown",event=>{
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.target.tagName==="INPUT") return;
+        ["INPUT","SELECT"].includes(event.target.tagName)) return;
     if (event.key==="PageDown" || event.key==="ArrowRight") {
       if (state.mode==="results") { event.preventDefault();location.assign($("to-cover").href); }
       else if (ready()) { event.preventDefault();reveal(); }
