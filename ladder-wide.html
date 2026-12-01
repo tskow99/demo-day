@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en" data-palette="green" data-font="inter" data-hero="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Part 3 · Choose three languages | BENGAL</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+/* The Cross-lingual Unlearning Tensor v8 (round 2).
+   Header, hero and hero stripes keep the tiger identity (paper ground, ink,
+   orange, Source Serif 4 + IBM Plex Sans). Everything after the stripes is
+   themed by ?palette= (colour tokens, generated per palette by the builder)
+   and ?font= (three font roles: body, headings, UI). No size below 13px. */
+
+@font-face { font-family: "Source Serif 4"; src: url("fonts/SourceSerif4Variable-Roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/SourceSerif4Variable-Italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+/* Optional faces: declared here, fetched only when a ?font= option uses them. */
+@font-face { font-family: "DejaVu Serif"; src: url("fonts/DejaVuSerif.ttf") format("truetype"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "DejaVu Serif"; src: url("fonts/DejaVuSerif-Bold.ttf") format("truetype"); font-weight: 600 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "DejaVu Serif"; src: url("fonts/DejaVuSerif-Italic.ttf") format("truetype"); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Variable.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Variable-Italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* fixed identity (header, hero, stripes, footer) */
+  --paper: #FBF8F3; --paper-2: #F3EFE8; --paper-3: #EAE4DA;
+  --ink: #171717; --ink-2: #3B3833; --muted: #645E56;
+  --orange: #D55E00; --orange-ink: #A94500; --orange-wash: #FBE9DC; --gold: #E6B955;
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fs-body: 1.125rem; --fs-h1: 2.875rem; --fs-h2: 1.75rem; --fs-h3: 1.3125rem;
+  --fs-ctl: 0.9375rem; --fs-ctl-lg: 1rem; --fs-small: 0.8125rem; --fs-tip: 0.9375rem;
+  --radius: 10px; --wrap: 1360px; --gutter: 2rem; --bleed: 1.5rem;
+  --stripe: repeating-linear-gradient(104deg, var(--ink) 0 5px, var(--orange) 5px 17px, var(--ink) 17px 20px,
+            var(--orange) 20px 34px, var(--ink) 34px 41px, var(--orange) 41px 52px);
+  /* font roles (overridden by ?font=) */
+  --f-body: var(--serif); --f-head: var(--serif); --f-ui: var(--sans);
+}
+html[data-font="dejavu"] { --f-body: "DejaVu Serif", Georgia, serif; --f-head: "DejaVu Serif", Georgia, serif; --f-ui: "DejaVu Serif", Georgia, serif; }
+html[data-font="inter"] { --f-body: "Inter", "Helvetica Neue", Arial, sans-serif; --f-head: "Inter", "Helvetica Neue", Arial, sans-serif; --f-ui: "Inter", "Helvetica Neue", Arial, sans-serif; }
+html[data-font="newsreader"] { --f-body: "Newsreader", Georgia, serif; --f-head: "Newsreader", Georgia, serif; --f-ui: var(--sans); }
+html[data-font="plexmono"] { --f-body: var(--sans); --f-head: "IBM Plex Mono", var(--mono); --f-ui: "IBM Plex Mono", var(--mono); }
+/* the header, hero and footer keep the tiger identity whatever is selected */
+.site-head, .hero, .site-foot {
+  --f-body: var(--serif); --f-head: var(--serif); --f-ui: var(--sans);
+  --surface: var(--paper); --card: #FFFDF9; --soft: var(--paper-2); --soft-2: var(--paper-3);
+  --rule: #DDD5C8; --rule-2: #C9C0B2; --text: var(--ink); --text-2: var(--ink-2); --text-3: var(--muted);
+  --accent: var(--orange); --accent-ink: var(--orange-ink); --accent-fg: #FFFFFF; --accent-wash: var(--orange-wash);
+  --accent-line: #F0C6A6; --seg-on: var(--ink); --seg-on-fg: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--surface); color: var(--text);
+  font-family: var(--f-body); font-size: var(--fs-body); line-height: 1.6;
+  font-optical-sizing: auto; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3, h4 { font-family: var(--f-head); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
+h1 { font-size: var(--fs-h1); font-variation-settings: "opsz" 60; font-weight: 650; letter-spacing: -0.015em; }
+h2 { font-size: var(--fs-h2); font-variation-settings: "opsz" 36; margin-bottom: 0.5rem; }
+h3 { font-size: var(--fs-h3); font-variation-settings: "opsz" 24; }
+p { margin: 0 0 0.75rem; }
+.num, .tile-v, .dtable td.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.wide { padding: 0 var(--bleed); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: 0.5rem 1rem; }
+.nowrap { white-space: nowrap; }
+
+/* ---- buttons, segmented controls, chips ------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 500; line-height: 1;
+  padding: 0.55rem 0.95rem; border-radius: 999px; border: 1.5px solid var(--ink);
+  text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+}
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { border-color: var(--orange); color: var(--orange-ink); }
+.btn-accent { background: var(--seg-on); border-color: var(--seg-on); color: var(--seg-on-fg); }
+.btn-accent:hover { filter: brightness(1.12); }
+.btn-lg { font-size: var(--fs-ctl-lg); padding: 0.8rem 1.3rem; }
+.btn-sm { font-size: var(--fs-small); padding: 0.4rem 0.75rem; }
+
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule-2); border-radius: 999px; padding: 2px; background: var(--card); }
+.seg-b {
+  font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 500; color: var(--text-2);
+  background: transparent; border: 0; border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer; line-height: 1.2;
+}
+.seg-b:hover:not(:disabled) { color: var(--accent-ink); }
+.seg-b[aria-checked="true"] { background: var(--seg-on); color: var(--seg-on-fg); }
+.seg-accent .seg-b[aria-checked="true"] { background: var(--accent); color: var(--accent-fg); }
+.seg-b:disabled { color: #A39C92; cursor: not-allowed; }
+.tbar .seg-b { padding: 0.27rem 0.7rem; }
+.ctl { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.ctl-l, .ctl-i { font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); margin: 0; }
+.ctl-i { white-space: nowrap; margin-left: 0.35rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  display: inline-flex; align-items: baseline; gap: 0.35rem; font-family: var(--f-ui); font-size: var(--fs-small);
+  font-weight: 500; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--soft); color: var(--text-2);
+  border: 1px solid var(--rule); line-height: 1.3;
+}
+.chip b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.chip-strong { background: var(--accent-wash); border-color: var(--accent-line); color: var(--text); }
+.chip-k { font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 500; color: var(--text-3); }
+.chip-h { font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600; color: var(--text-2); margin: 0 0 0.35rem; }
+.chip-sub { font-weight: 400; color: var(--text-3); }
+.linkbtn {
+  font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 500; color: var(--accent-ink); background: none; border: 0;
+  padding: 0.3rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+}
+.linkbtn:hover { color: var(--accent); }
+.switch { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--f-ui); font-size: var(--fs-ctl); cursor: pointer; padding-bottom: 0.35rem; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-ui { width: 38px; height: 22px; border-radius: 999px; background: var(--rule-2); position: relative; transition: background .2s; flex: none; }
+.switch-ui::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch input:checked + .switch-ui { background: var(--seg-on); }
+.switch input:checked + .switch-ui::after { transform: translateX(16px); }
+.switch input:focus-visible + .switch-ui { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+details.more { margin-top: 0.75rem; }
+details > summary {
+  font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 500; color: var(--accent-ink); cursor: pointer;
+  list-style: none; display: inline-flex; align-items: center; gap: 0.4rem;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%;
+  border: 1.5px solid currentColor; font-size: var(--fs-small); line-height: 1; }
+details[open] > summary::before { content: "−"; }
+
+/* ---- header ---------------------------------------------------------- */
+.site-head { position: sticky; top: 0; z-index: 40; background: var(--paper); color: var(--ink); }
+.site-head::after { content: ""; display: block; height: 5px; background: var(--stripe); }
+.head-in { max-width: var(--wrap); margin: 0 auto; padding: 0.55rem var(--gutter); display: flex; align-items: center; gap: 1.5rem; transition: padding .2s; }
+.site-head.compact .head-in { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+.site-head.compact .paperbar { display: none; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); flex: none; }
+.brand-tiger { height: 40px; width: auto; display: block; transition: height .2s; }
+.site-head.compact .brand-tiger { height: 32px; }
+.brand-t { display: flex; flex-direction: column; line-height: 1.15; }
+.wordmark { font-family: var(--sans); font-weight: 600; font-size: 1.125rem; letter-spacing: 0.18em; }
+.paperbar { font-family: var(--sans); font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
+.navscroll { display: flex; gap: 1.25rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.navscroll::-webkit-scrollbar { display: none; }
+.navscroll a { font-family: var(--sans); font-size: var(--fs-ctl); font-weight: 500; color: var(--ink-2); text-decoration: none; white-space: nowrap; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+.navscroll a:hover { color: var(--ink); border-bottom-color: var(--orange); }
+.head-actions { display: flex; gap: 0.5rem; flex: none; }
+.cite-pop {
+  position: absolute; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); top: calc(100% + 6px);
+  width: min(560px, calc(100vw - 2rem)); background: #FFFDF9; border: 1px solid #DDD5C8; border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(23, 23, 23, .14); padding: 0.9rem 1rem 1rem; z-index: 50;
+}
+.cite-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;
+  font-family: var(--sans); font-size: var(--fs-small); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.bib { font-family: var(--mono); font-size: var(--fs-small); line-height: 1.5; background: var(--soft); border-radius: 8px;
+  padding: 0.75rem 0.9rem; margin: 0 0 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-2); }
+
+/* ---- hero -------------------------------------------------------------- */
+.hero { position: relative; overflow: hidden; padding: 3.25rem 0 2rem; background: var(--paper); color: var(--ink); }
+.lowpoly { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero > .wrap { position: relative; z-index: 1; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 2.5rem; align-items: center; }
+.hero h1 { max-width: 13em; }
+.lede { font-family: var(--serif); font-size: 1.3125rem; line-height: 1.45; color: var(--ink-2); margin: 1rem 0 1rem; max-width: 40em; }
+.byline { font-family: var(--serif); font-size: 1rem; color: var(--muted); margin-bottom: 1.2rem; max-width: 60ch; }
+.byline a { color: var(--ink-2); }
+.hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.hero-tiger { width: 100%; max-width: 560px; justify-self: end; }
+.stripes { margin: 2rem 0 0; }
+.stripes-key { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+.stripes-row { display: flex; height: 76px; border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(23,23,23,.06); }
+.stripes-row .st { flex: 1 1 0; min-width: 0; }
+.stripes-row .st:hover { outline: 2px solid var(--ink); outline-offset: -2px; z-index: 1; }
+.stripes figcaption { font-family: var(--sans); font-size: var(--fs-ctl); color: var(--ink-2); margin-top: 0.5rem; }
+/* ?hero=compact: same content, smaller tiger, tighter spacing */
+html[data-hero="compact"] .hero { padding: 1.1rem 0 0.9rem; }
+html[data-hero="compact"] .hero-in { grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; }
+html[data-hero="compact"] .hero h1 { max-width: none; font-size: 2.5rem; }
+html[data-hero="compact"] .hero-br { display: none; }
+html[data-hero="compact"] .lede { margin: 0.45rem 0 0.4rem; max-width: none; }
+html[data-hero="compact"] .byline { margin-bottom: 0.6rem; line-height: 1.45; }
+html[data-hero="compact"] .byline br { display: none; }
+html[data-hero="compact"] .byline { max-width: none; }
+html[data-hero="compact"] .byline a::after { content: " ·\00a0"; }
+html[data-hero="compact"] .hero-cta .btn-lg { font-size: var(--fs-ctl); padding: 0.55rem 1rem; }
+html[data-hero="compact"] .hero-tiger { max-width: 270px; }
+html[data-hero="compact"] .stripes { margin-top: 0.9rem; }
+html[data-hero="compact"] .stripes-row { height: 46px; }
+html[data-hero="compact"] .stripes figcaption { margin-top: 0.3rem; }
+html[data-hero="compact"] .tsect { padding-top: 1.1rem; }
+
+.rule-stripes { height: 6px; max-width: var(--wrap); margin: 0 auto; background:
+  repeating-linear-gradient(112deg, var(--divider-a) 0 3px, transparent 3px 11px, var(--divider-b) 11px 14px, transparent 14px 26px);
+  opacity: .55; }
+
+/* ---- sections ---------------------------------------------------------- */
+.sect { padding: 3rem 0 3.25rem; }
+.intro { max-width: 68ch; color: var(--text-2); margin-bottom: 1.4rem; }
+.caption { font-family: var(--f-ui); font-size: var(--fs-ctl); color: var(--text-3); margin: 0.6rem 0 0; }
+
+/* ---- tensor (full bleed) ----------------------------------------------- */
+.tsect { padding: 1.75rem 0 2.5rem; }
+.thead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; margin-bottom: 0.5rem; }
+.thead h2 { margin: 0; }
+.intro-inline { margin: 0; color: var(--text-2); font-size: 1.0625rem; }
+.tbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-bottom: 0.35rem; }
+.tbar2 { margin-bottom: 0.3rem; }
+.tg { display: inline-flex; align-items: center; gap: 0.45rem; }
+.rpills { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.rpill { display: inline-flex; align-items: center; gap: 0.25rem; background: var(--card); border: 1.5px solid var(--rule); border-radius: 999px;
+  padding: 0.22rem 0.6rem; cursor: pointer; color: var(--text); font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 600; }
+.rpill:hover { border-color: var(--rule-2); }
+.rpill[aria-checked="true"] { border-color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent); }
+.rbox { display: inline-grid; place-items: center; min-width: 1.55rem; height: 1.35rem; padding: 0 0.25rem; border-radius: 5px; border: 1.5px solid var(--text);
+  font-style: italic; font-family: var(--f-body); font-size: var(--fs-ctl); }
+.rbox.l { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.rbox.en { font-style: normal; font-family: var(--f-ui); font-size: var(--fs-small); background: var(--soft-2); border-color: var(--rule-2); }
+.rarrow { color: var(--text-3); font-weight: 400; }
+.tbar-r { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; }
+.preset-pick { flex: 0 1 15rem; min-width: 0; max-width: 100%; }
+.preset-pick select { width: 100%; }
+.route-desc { font-family: var(--f-ui); font-size: var(--fs-ctl); color: var(--text-2); min-width: 0; }
+.preset-pick select { font-family: var(--f-ui); font-size: var(--fs-ctl); color: var(--text); background: var(--card); border: 1px solid var(--rule-2);
+  border-radius: 999px; padding: 0.35rem 2rem 0.35rem 0.85rem; cursor: pointer; max-width: 100%;
+  appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.tline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; margin-bottom: 0.4rem;
+  font-family: var(--f-ui); font-size: var(--fs-ctl); color: var(--text-2); }
+.tline:not(:has(:not([hidden]))) { margin-bottom: 0; }
+.legend-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem 1rem; margin-top: 0.45rem; }
+.legend-foot .legend-extra { margin-top: 0; }
+.route-desc b { color: var(--text); font-weight: 600; }
+.howto { font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-2); display: inline-flex; align-items: center; gap: 0.55rem; border: 1px dashed var(--accent); border-radius: 999px; padding: 0.12rem 0.25rem 0.12rem 0.75rem; background: var(--card); }
+.howto-k { font-weight: 600; color: var(--accent-ink); white-space: nowrap; font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .06em; }
+.howto-x { background: none; border: 0; font-size: 1.25rem; line-height: 1; cursor: pointer; color: var(--text-3); padding: 0 0.4rem; border-radius: 50%; }
+.howto-x:hover { color: var(--text); background: var(--soft); }
+.preset-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; background: var(--accent-wash); border: 1px solid var(--accent-line);
+  border-radius: 999px; padding: 0.15rem 0.35rem 0.15rem 0.8rem; color: var(--text); }
+.preset-note .chip { background: var(--card); }
+.preset-note .linkbtn { padding: 0 0.3rem; }
+
+.tframe { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 0.45rem 0 0.75rem; }
+.tscroll { overflow-x: auto; overflow-y: hidden; position: relative; padding: 0 1rem 0.3rem 0; }
+.tscroll:focus-visible { outline-offset: -2px; }
+.tinner { position: relative; }
+.tstrip { position: relative; height: 31px; }
+.tbody { display: flex; align-items: flex-start; }
+.tlabels { position: sticky; left: 0; z-index: 3; flex: none; background: var(--card); }
+.tlabels .rl { position: absolute; right: 10px; left: 0.25rem; font-family: var(--f-ui); font-size: 0.9375rem; color: var(--text-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.tlabels .rl.on { color: var(--text); font-weight: 600; }
+.tlabels .rl.on::before { content: ""; position: absolute; right: -9px; top: 30%; width: 4px; height: 40%; border-radius: 2px; background: var(--accent); }
+.tlabels .bl { position: absolute; left: 0.25rem; right: 10px; font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--accent-ink); text-align: right; line-height: 18px; white-space: nowrap; }
+.tplot { position: relative; flex: none; cursor: crosshair; }
+.tplot canvas { position: absolute; left: 0; top: 0; display: block; }
+.tstrip .sg { position: absolute; top: 0; height: 22px; border-radius: 4px 4px 0 0; background: var(--soft); border-bottom: 3px solid var(--text);
+  font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600; color: var(--text); display: flex; align-items: center; justify-content: flex-start;
+  padding-left: 6px; white-space: nowrap; overflow: hidden; }
+.tstrip .sg.alt { border-bottom-color: var(--accent); }
+.tstrip .sg .n { font-weight: 400; color: var(--text-3); margin-left: 0.3rem; }
+.tstrip .sf { position: absolute; top: 25px; height: 5px; border-radius: 2px; }
+.tstrip .sf.a { background: var(--rule-2); }
+.tstrip .sf.b { background: var(--soft-2); }
+.tstrip .lt { position: absolute; top: 2px; font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600; color: var(--text-2); transform: translateX(-1px); }
+.tstrip .exmark { position: absolute; top: 23px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 8px solid var(--ring); transform: translateX(-50%); }
+
+.legend { margin: 0.55rem 1rem 0; }
+.legend-sent { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.75rem; font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-2); line-height: 1.35; }
+.legend-sent .la b { color: var(--text); font-weight: 600; }
+.legend-sent .lr { flex: 1 1 90px; min-width: 70px; max-width: 240px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(23,23,23,.1); }
+.legend-sent .lsw { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend-sent .lsw i { display: inline-block; width: 18px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(23,23,23,.12); }
+.legend-extra { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.45rem; font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-2); }
+.legend-extra .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 0.35rem; border: 1px solid var(--rule); }
+.sw-nm { background: radial-gradient(circle at 50% 50%, var(--nm-dot) 1.6px, transparent 2px) var(--nm-fill); }
+.learn-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.8rem; }
+.learn-extra details.more { margin-top: 0; flex-basis: 100%; }
+
+.pinned { margin-top: 1.25rem; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1.1rem 1.4rem; max-width: 980px; }
+.pinned-h { font-size: 1.125rem; margin-bottom: 0.35rem; }
+.pinned-s { color: var(--text-2); font-size: 1.0625rem; margin-bottom: 0.4rem; }
+.pinned-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---- findings ----------------------------------------------------------- */
+.qcard { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; background: var(--card);
+  border: 1px solid var(--rule); border-radius: 14px; padding: 1.75rem 2rem; margin-top: 1.25rem; }
+.qwide { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
+.qcard h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+.headline { font-size: 1.1875rem; color: var(--text-2); }
+.qtext .chipset { margin: 1rem 0 0.25rem; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem 1.05rem; }
+.tile-m { font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 600; color: var(--text); }
+.tile-v { font-family: var(--f-ui); font-size: 2.5rem; font-weight: 600; line-height: 1.1; margin: 0.35rem 0 0.2rem; font-variant-numeric: normal; }
+.tile-v .pct { font-size: 1.375rem; margin-left: 2px; }
+.tile-l { font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-2); line-height: 1.35; }
+.tile-s { font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-3); margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid var(--rule); line-height: 1.35; }
+.tile-s .num { color: var(--text); font-weight: 600; }
+.scatter { margin: 0.75rem 0 0; }
+.scatter-svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.legend-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+.lchip { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 500;
+  border: 1px solid var(--rule-2); background: var(--card); color: var(--text); padding: 0.32rem 0.7rem; border-radius: 999px; cursor: pointer; line-height: 1.3; }
+.lchip[aria-pressed="false"] { color: #9A9389; background: transparent; }
+.lchip[aria-pressed="false"] svg { opacity: .35; }
+.legend-chips.static .lchip { cursor: default; }
+.lchip svg { flex: none; width: 14px; height: 14px; }
+.ax text, .svgt { font-family: var(--f-ui); font-size: 13px; fill: var(--text-3); }
+.svgt-ink { font-family: var(--f-ui); font-size: 13px; fill: var(--text); }
+.svgt-b { font-family: var(--f-ui); font-size: 13px; font-weight: 600; fill: var(--text); }
+.ax line, .ax path { stroke: var(--rule); stroke-width: 1; shape-rendering: crispEdges; }
+.axis-title { font-family: var(--f-ui); font-size: 14px; fill: var(--text-2); }
+.hindi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.hmini h4 { font-family: var(--f-ui); font-size: var(--fs-ctl); font-weight: 600; margin: 0 0 0.4rem; }
+.hgrid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; align-items: stretch; }
+.hgrid .hh { font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-3); display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; padding: 0 0.2rem; }
+.hgrid .hr { justify-content: flex-end; text-align: right; }
+.hcell { border-radius: 8px; padding: 0.7rem 0.4rem; text-align: center; font-family: var(--f-ui); font-size: 1.25rem; font-weight: 600;
+  border: 1px solid var(--rule); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.hstat { font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-2); margin-top: 0.55rem; }
+.hstat b { font-size: 1.25rem; color: var(--text); margin-right: 0.25rem; }
+
+/* ---- tables ------------------------------------------------------------ */
+.tablewrap { overflow-x: auto; max-width: 100%; margin-top: 0.6rem; }
+.dtable { border-collapse: collapse; font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text); min-width: 100%; }
+.dtable caption { caption-side: top; text-align: left; font-size: var(--fs-small); color: var(--text-3); padding: 0 0 0.4rem; }
+.dtable th, .dtable td { padding: 0.42rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.dtable thead th { font-weight: 600; color: var(--text-2); border-bottom: 1.5px solid var(--text); vertical-align: bottom; }
+.dtable tbody th { font-weight: 500; }
+.dtable .num { text-align: right; }
+.downloads td:nth-child(2) { white-space: normal; min-width: 16rem; }
+.mini { border-collapse: collapse; font-family: var(--f-ui); font-size: var(--fs-small); margin-top: 0.15rem; }
+.mini th, .mini td { padding: 0.25rem 0.6rem 0.25rem 0; text-align: left; font-weight: 400; color: var(--text-2); white-space: nowrap; }
+.mini thead th { color: var(--text-3); font-weight: 600; }
+.mini td.num { font-weight: 600; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+.mini tbody th { white-space: normal; }
+
+/* ---- network ----------------------------------------------------------- */
+.ncontrols { margin-bottom: 0.75rem; }
+.slider input { width: 180px; accent-color: var(--accent); }
+.slider output { font-weight: 600; color: var(--text); margin-left: 0.2rem; }
+.nlayout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.net-fig { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 0.5rem; }
+.net-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.net-fig .edge { fill: none; stroke: var(--text); transition: stroke-width .8s ease, opacity .8s ease, stroke .2s; }
+.net-fig .edge.hot { stroke: var(--hot); }
+.net-fig .node { cursor: pointer; }
+.net-fig .node circle { transition: stroke-width .2s; }
+.net-fig .node:hover circle, .net-fig .node.sel circle { stroke-width: 4; }
+.net-fig .nglyph { font-family: var(--f-ui); font-size: 15px; font-weight: 600; fill: var(--text); pointer-events: none; }
+.net-fig .nglyph.sm { font-size: 13px; }
+.net-fig .nlabel { font-family: var(--f-ui); font-size: 13px; fill: var(--text-2); pointer-events: none; }
+.net-fig .node.sel .nlabel, .net-fig .node:hover .nlabel { fill: var(--text); font-weight: 600; }
+.net-side { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.1rem; max-height: 640px; display: flex; flex-direction: column; min-width: 0; }
+.net-side h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+.net-side .side-s { font-family: var(--f-ui); font-size: var(--fs-small); color: var(--text-3); margin-bottom: 0.6rem; }
+.side-list { overflow-y: auto; flex: 1; padding-right: 0.25rem; }
+.side-fam { font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600; color: var(--text-2); margin: 0.7rem 0 0.25rem; display: flex; align-items: center; gap: 0.4rem; }
+.side-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 3.6rem; gap: 0.5rem; align-items: center; font-family: var(--f-ui); font-size: var(--fs-small); padding: 1px 0; }
+.side-row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+.side-row .bar { height: 8px; background: var(--soft); border-radius: 2px; position: relative; overflow: hidden; }
+.side-row .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+.side-row .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.side-row .v.nm2 { color: #9A9389; }
+.fdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* ---- separate experiment band ----------------------------------------- */
+.band { background: var(--band); padding: 0 0 3.5rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.band-strip { background: var(--strip-bg); color: var(--strip-fg); font-family: var(--f-ui); font-size: var(--fs-small); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 0.55rem 0; margin-bottom: 2.5rem; }
+.pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+.pfig { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem 1.3rem 1rem; min-width: 0; }
+.pfig h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+.pfig .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---- data -------------------------------------------------------------- */
+.dgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.dgrid h3 { margin-bottom: 0.5rem; }
+.gloss { margin-top: 1.5rem; }
+.gloss dl { margin: 0.75rem 0 0; font-size: 1rem; }
+.gloss dt { font-weight: 600; margin-top: 0.55rem; }
+.gloss dd { margin: 0; color: var(--text-2); }
+
+/* ---- footer, tooltip, toast, lab panel --------------------------------- */
+.site-foot { background: var(--ink); color: #EDE8DF; padding: 1.6rem 0; margin-top: 0; }
+.site-foot::before { content: ""; display: block; height: 5px; background: var(--stripe); margin-top: -1.6rem; margin-bottom: 1.6rem; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; font-family: var(--sans); font-size: var(--fs-small); }
+.foot-in a { color: #F3C4A0; }
+.foot-mark { font-weight: 600; letter-spacing: 0.18em; font-size: var(--fs-ctl); }
+.foot-note { color: #B9B1A5; margin-left: auto; }
+.tip { position: fixed; z-index: 80; max-width: 340px; background: #171717; color: #F6F2EA; border-radius: 9px; padding: 0.65rem 0.8rem 0.7rem;
+  font-family: var(--f-ui); font-size: var(--fs-tip); line-height: 1.4; pointer-events: none; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+.tip .t1 { font-weight: 600; color: #fff; }
+.tip .t1 .s { font-weight: 400; color: #C9C1B4; }
+.tip .t2 { color: #DDD5C8; }
+.tip .tv { font-size: 1.25rem; font-weight: 600; color: #fff; margin: 0.2rem 0 0.1rem; }
+.tip .tk { color: #C9C1B4; font-variant-numeric: tabular-nums; }
+.tip .tn { color: #F3C4A0; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: #171717; color: #fff; font-family: var(--f-ui);
+  font-size: var(--fs-ctl); padding: 0.6rem 1rem; border-radius: 999px; z-index: 90; }
+.lab { position: fixed; right: 1rem; bottom: 1rem; z-index: 85; width: 18.5rem; background: #FFFFFF; color: #171717; border: 1px solid #C9C0B2;
+  border-radius: 12px; box-shadow: 0 12px 32px rgba(23,23,23,.18); padding: 0.7rem 0.85rem 0.8rem; font-family: var(--sans); font-size: var(--fs-small); }
+.lab h4 { font-family: var(--sans); font-size: var(--fs-ctl); margin: 0 0 0.45rem; display: flex; justify-content: space-between; align-items: center; }
+.lab label { display: grid; grid-template-columns: 4.2rem 1fr; align-items: center; gap: 0.4rem; margin-top: 0.35rem; }
+.lab select { font-family: var(--sans); font-size: var(--fs-small); padding: 0.25rem 0.3rem; border: 1px solid #C9C0B2; border-radius: 6px; background: #fff; min-width: 0; }
+.lab .lab-x { background: none; border: 0; font-size: 1.125rem; cursor: pointer; color: #645E56; }
+
+/* ---- responsive -------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .qcard, .qwide { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .nlayout { grid-template-columns: minmax(0, 1fr); }
+  .net-side { max-height: 460px; }
+  .pgrid { grid-template-columns: minmax(0, 1fr); }
+  .dgrid { grid-template-columns: minmax(0, 1fr); }
+  .preset-pick { margin-left: 0; flex: 1 1 100%; }
+  .preset-pick select { width: 100%; }
+}
+@media (max-width: 900px) {
+  .head-in { flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .navscroll { order: 3; flex-basis: 100%; margin-left: 0; gap: 1.1rem; }
+  .head-actions { margin-left: auto; }
+}
+@media (max-width: 720px) {
+  :root { --gutter: 1rem; --bleed: 1rem; --fs-h1: 2.25rem; --fs-h2: 1.5rem; }
+  .hero { padding: 2rem 0 1.5rem; }
+  .hero-in, html[data-hero="compact"] .hero-in { grid-template-columns: minmax(0, 1fr); }
+  .hero-tiger { display: none; }
+  html[data-hero="compact"] .hero h1 { font-size: 2rem; }
+  .lede { font-size: 1.0625rem; }
+  .paperbar { display: none; }
+  .stripes-row { height: 52px; }
+  .qcard { padding: 1.2rem 1.1rem; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-items: baseline; }
+  .tile-m, .tile-s { grid-column: 1 / -1; }
+  .hindi { grid-template-columns: minmax(0, 1fr); }
+  .legend-sent .lr { flex-basis: 100%; max-width: none; }
+  .foot-note { margin-left: 0; }
+  .pinned { padding: 1rem; }
+  .slider input { width: 140px; }
+  .btn { padding: 0.5rem 0.8rem; }
+  .howto { border-radius: 12px; }
+  .lab { left: 1rem; right: 1rem; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .net-fig .edge { transition: none; }
+}
+
+html[data-palette="green"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #EDEDED; --nm-dot: #9C9C9C; --soft: #F2F5F3; --soft-2: #E3E9E5; --rule: #DCE3DE; --rule-2: #BFCBC3; --accent: #267D58; --accent-ink: #1E6B4A; --accent-fg: #FFFFFF; --accent-wash: #E7F2EB; --accent-line: #A9CDB8; --seg-on: #267D58; --seg-on-fg: #FFFFFF; --band: #F4F6F4; --strip-bg: #267D58; --strip-fg: #FFFFFF; --divider-a: #171717; --divider-b: #267D58; --ring: #171717; --hot: #267D58; }
+html[data-palette="classic"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #EDEDED; --nm-dot: #9C9C9C; --soft: #F1F5F8; --soft-2: #E1E9F0; --rule: #D9E2EA; --rule-2: #BCCAD6; --accent: #0072B2; --accent-ink: #005E94; --accent-fg: #FFFFFF; --accent-wash: #E3EEF6; --accent-line: #9CC2DD; --seg-on: #0072B2; --seg-on-fg: #FFFFFF; --band: #F3F6F9; --strip-bg: #0072B2; --strip-fg: #FFFFFF; --divider-a: #171717; --divider-b: #0072B2; --ring: #171717; --hot: #0072B2; }
+html[data-palette="ink"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #EDEDED; --nm-dot: #9C9C9C; --soft: #F4F4F4; --soft-2: #E4E4E4; --rule: #DDDDDD; --rule-2: #C2C2C2; --accent: #171717; --accent-ink: #171717; --accent-fg: #FFFFFF; --accent-wash: #EEEEEE; --accent-line: #BDBDBD; --seg-on: #171717; --seg-on-fg: #FFFFFF; --band: #F4F4F4; --strip-bg: #171717; --strip-fg: #FFFFFF; --divider-a: #171717; --divider-b: #777777; --ring: #D55E00; --hot: #D55E00; }
+html[data-palette="gold"] { --surface: #FFFDF7; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #F1ECDC; --nm-dot: #A8A08A; --soft: #F8F3E4; --soft-2: #EFE6CC; --rule: #E9E1CA; --rule-2: #D6C9A3; --accent: #267D58; --accent-ink: #1E6B4A; --accent-fg: #FFFFFF; --accent-wash: #FBF1D6; --accent-line: #E6CB82; --seg-on: #1F2A26; --seg-on-fg: #FFFFFF; --band: #FBF7EC; --strip-bg: #E6B955; --strip-fg: #171717; --divider-a: #171717; --divider-b: #E6B955; --ring: #171717; --hot: #267D58; }
+html[data-palette="tiger"] { --surface: #FBF8F3; --card: #FFFDF9; --text: #171717; --text-2: #3B3833; --text-3: #645E56; --nm-fill: #EFE9DF; --nm-dot: #A99F90; --soft: #F3EFE8; --soft-2: #EAE4DA; --rule: #DDD5C8; --rule-2: #C9C0B2; --accent: #D55E00; --accent-ink: #A94500; --accent-fg: #FFFFFF; --accent-wash: #FBE9DC; --accent-line: #F0C6A6; --seg-on: #171717; --seg-on-fg: #FBF8F3; --band: #F3EFE8; --strip-bg: #E6B955; --strip-fg: #171717; --divider-a: #171717; --divider-b: #D55E00; --ring: #D55E00; --hot: #D55E00; }
+html[data-palette="blue"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #EDEDED; --nm-dot: #9C9C9C; --soft: #F1F5F9; --soft-2: #E1E9F0; --rule: #D9E2EA; --rule-2: #BCCAD6; --accent: #0072B2; --accent-ink: #005E94; --accent-fg: #FFFFFF; --accent-wash: #E3EEF6; --accent-line: #9CC2DD; --seg-on: #0072B2; --seg-on-fg: #FFFFFF; --band: #F2F6FA; --strip-bg: #0072B2; --strip-fg: #FFFFFF; --divider-a: #171717; --divider-b: #0072B2; --ring: #171717; --hot: #0072B2; }
+html[data-palette="purple"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #EDEDED; --nm-dot: #9C9C9C; --soft: #F5F1F7; --soft-2: #EAE2EF; --rule: #E2D9E8; --rule-2: #CDBFD6; --accent: #7A4E92; --accent-ink: #6F4588; --accent-fg: #FFFFFF; --accent-wash: #F1E9F5; --accent-line: #CDB4DB; --seg-on: #7A4E92; --seg-on-fg: #FFFFFF; --band: #F6F2F8; --strip-bg: #7A4E92; --strip-fg: #FFFFFF; --divider-a: #171717; --divider-b: #B48AC6; --ring: #171717; --hot: #7A4E92; }
+html[data-palette="verdict"] { --surface: #FFFFFF; --card: #FFFFFF; --text: #171717; --text-2: #3D3D3D; --text-3: #5F5F5F; --nm-fill: #EDEDED; --nm-dot: #9C9C9C; --soft: #F4F4F4; --soft-2: #E4E4E4; --rule: #DDDDDD; --rule-2: #C2C2C2; --accent: #171717; --accent-ink: #171717; --accent-fg: #FFFFFF; --accent-wash: #EEEEEE; --accent-line: #BDBDBD; --seg-on: #171717; --seg-on-fg: #FFFFFF; --band: #F4F4F4; --strip-bg: #171717; --strip-fg: #FFFFFF; --divider-a: #171717; --divider-b: #777777; --ring: #171717; --hot: #0072B2; }
+/* Linguistic Loopholes demo, Acts 2 "Budget" and 3 "Ladder". Inlined after
+   tensor.css and the v8 palette tokens. Presenter sizes: nothing the
+   audience reads is under 16px; one screen at 1440 x 900. */
+
+/* ---- header: current act ---------------------------------------------- */
+.navscroll a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--orange); }
+/* same header text sizes as Act 1 and the landing page (16px floor) */
+.site-head .paperbar, .site-head .navscroll a { font-size: 1rem; }
+
+#trio {
+  --dark-green: #124f36;
+  --green: #347953;
+  --pale-green: #e9f2eb;
+  --warm: #98512e;
+  --line: #c8d6cb;
+  --ink: #14291d;
+  font-family: var(--f-body, Inter, sans-serif);
+  color: var(--ink);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.4vh, 28px) clamp(16px, 3vw, 40px) 24px;
+  box-sizing: border-box;
+}
+#trio *, #trio *::before, #trio *::after { box-sizing: border-box; }
+#trio [hidden] { display:none !important; }
+#trio h1, #trio h2, #trio h3, #trio p { margin:0; }
+#trio h1 { font: 680 clamp(1.7rem, 3.1vw, 2.6rem)/1.12 var(--f-head, Inter, sans-serif); letter-spacing:-.032em; }
+#trio .trio-intro { max-width:80ch; margin:8px 0 clamp(16px, 3vh, 27px); font-size:clamp(1.06rem,1.43vw,1.23rem); line-height:1.5; }
+#trio h2 { font: 660 clamp(1.14rem,1.65vw,1.5rem)/1.2 var(--f-head, Inter, sans-serif); letter-spacing:-.016em; }
+#trio .trio-split { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); align-items:stretch; gap:clamp(13px,1.6vw,22px); }
+#trio #choose-view .trio-split { grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr); align-items:start; }
+#trio .trio-panel { padding:clamp(16px,1.75vw,25px); border:1px solid var(--line); border-radius:12px; background:#fff; min-width:0; }
+#trio .trio-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#trio #selected-count { font-size:.96rem; white-space:nowrap; color:var(--dark-green); border-radius:20px; padding:4px 9px; background:var(--pale-green); }
+#trio .trio-hint { color:#41574b; font-size:1rem; line-height:1.45; margin:7px 0 15px; }
+#trio .trio-choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:minmax(44px,1fr); gap:7px; }
+#trio button, #trio .trio-next { font-family:inherit; cursor:pointer; }
+#trio button:focus-visible, #trio a:focus-visible { outline:3px solid #bc690e; outline-offset:3px; }
+#trio button:disabled { cursor:default; }
+#trio .lang-choice { color:var(--ink); display:flex; flex-direction:column; position:relative; justify-content:center; align-items:flex-start; min-width:0; text-align:left; background:white; border:1px solid #b8c8bd; border-radius:7px; padding:6px 25px 6px 10px; transition:background 120ms ease,border-color 120ms ease; }
+#trio .lang-choice:hover:not(:disabled), #trio .prediction-choice:hover { background:#f0f6f0; border-color:var(--dark-green); }
+#trio .lang-choice[aria-pressed=true], #trio .prediction-choice[aria-pressed=true] { background:var(--pale-green); border-color:#256443; box-shadow:inset 0 0 0 1px #256443; }
+#trio .lang-choice:disabled:not([aria-pressed=true]) { border-color:#c7d1c8; background:#f8faf8; color:#526054; }
+#trio .lang-name { font-size:clamp(.96rem,1.28vw,1.06rem); font-weight:590; line-height:1.18; overflow-wrap:anywhere; }
+#trio .mark { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:15px; height:15px; display:grid; place-items:center; border:1px solid #9db0a3; border-radius:50%; font:700 11px/1 sans-serif; }
+#trio #catalog-find { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 11px; }
+#trio #catalog-find label { color:#344a3c; font-size:.95rem; font-weight:600; }
+#trio #catalog-search { max-width:100%; min-width:0; flex:1; padding:7px 10px; background:white; color:var(--ink); border:1px solid #97aa9c; border-radius:6px; font:inherit; }
+#trio #catalog-search:focus-visible { outline:2px solid #bc690e; outline-offset:1px; }
+#trio #catalog-find:not([hidden]) + .trio-choices { max-height:clamp(260px,40vh,385px); overflow-y:auto; overscroll-behavior:contain; padding:3px 5px 3px 3px; margin:-3px -5px -3px -3px; }
+#trio .catalog-empty { grid-column:1/-1; color:#41574b; padding:10px 0; }
+#trio .prediction-panel { display:flex; flex-direction:column; }
+#trio #selected-languages { display:flex; flex-wrap:wrap; align-items:center; gap:5px; min-height:32px; margin:8px 0 14px; }
+#trio #selected-languages:empty::after { content:"Choose a language to start."; color:#41574b; font-size:.98rem; }
+#trio #selected-languages button { color:var(--dark-green); background:white; border:1px solid #9db3a3; border-radius:5px; padding:5px 8px; font-size:.95rem; line-height:1.25; font-weight:600; }
+#trio #selected-languages button:not(:disabled)::after { content:"×"; margin-left:5px; color:#547461; }
+#trio #selected-languages button:hover:not(:disabled) { background:var(--pale-green); border-color:var(--green); }
+#trio .trio-vote { padding:14px 0 0; border-top:1px solid #c9d8ca; }
+#trio .prediction-panel .trio-actions { justify-content:flex-end; margin-top:19px; gap:8px; }
+#trio .prediction-panel .trio-actions button { padding:9px 11px; font-size:.96rem; }
+#trio #test-status:not(:empty) { margin-top:10px; }
+#trio .lang-choice[aria-pressed=true] .mark { color:white; background:var(--dark-green); border-color:var(--dark-green); }
+#trio .prediction-panel, #trio .score-panel { background:#f2f6ef; border-color:#b7cbb7; }
+#trio .trio-predictions { display:flex; flex-wrap:wrap; gap:7px; }
+#trio .prediction-choice { color:var(--dark-green); border:1px solid #94ac9b; background:#fff; padding:8px 12px; border-radius:20px; font-size:1rem; font-weight:600; min-height:38px; }
+#trio .trio-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px; margin-top:15px; }
+#trio .trio-actions>div { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+#trio .trio-primary, #trio .trio-secondary, #trio .trio-next { font-size:1.02rem; line-height:1.2; font-weight:640; padding:10px 15px; border-radius:7px; }
+#trio .trio-primary { background:var(--dark-green); color:white; border:1px solid var(--dark-green); }
+#trio .trio-primary:disabled { background:#ecf0eb; border-color:#ccd4cc; color:#626f65; }
+#trio .trio-secondary, #trio .trio-next { color:var(--dark-green); border:1px solid #adc0b2; background:white; text-decoration:none; }
+#trio .trio-secondary:disabled { border-color:transparent; background:transparent; color:#70796f; }
+#trio .trio-secondary:hover:not(:disabled), #trio .trio-next:hover { background:var(--pale-green); }
+#trio .bar-label { display:block; font:650 .92rem/1.25 var(--f-ui,sans-serif); color:#314c3d; margin:12px 0 5px; }
+#trio .result-row { display:grid; grid-template-columns:clamp(67px,8vw,99px) minmax(32px,1fr) 53px; align-items:center; gap:8px; padding:3px 0; font-size:1rem; line-height:1.25; }
+#trio .result-row.compared { grid-template-columns:clamp(67px,8vw,99px) minmax(32px,1fr) 53px 53px; }
+#trio .bar-track { position:relative; display:block; height:9px; background:#e9eeea; border-radius:8px; }
+#trio .bar-value { display:block; height:100%; background:var(--green); border-radius:8px; }
+#trio .others .bar-value { background:#ad6539; }
+#trio .row-number, #trio .row-change { text-align:right; font-variant-numeric:tabular-nums; }
+#trio .row-change { font-size:.81rem; line-height:1.16; color:#536459; white-space:nowrap; }
+#trio .row-change.up { color:#22643d; }
+#trio .row-change.down { color:#98512e; }
+#trio .trio-score { margin:10px 0 3px; display:flex; align-items:baseline; gap:7px 10px; flex-wrap:wrap; }
+#trio .trio-score strong { color:var(--dark-green); font:700 clamp(2.85rem,4.6vw,4rem)/1 var(--f-head,sans-serif); letter-spacing:-.055em; font-variant-numeric:tabular-nums; }
+#trio .trio-score span { font-weight:550; font-size:1.01rem; }
+#trio .score-panel p { line-height:1.35; }
+#trio #rank-line { font-size:1.03rem; margin:5px 0 11px; }
+#trio #all-six { font-size:1.01rem; font-variant-numeric:tabular-nums; }
+#trio .trio-history, #trio .trio-verdict { margin:10px 0 0; font-size:.97rem; color:#34483a; }
+#trio .trio-history { padding-top:8px; border-top:1px solid #c9d8ca; }
+#trio .trio-linkbutton { display:inline-block; margin-top:12px; padding:0; min-height:28px; border:0; background:transparent; text-decoration:underline; text-underline-offset:3px; color:var(--dark-green); font-weight:650; font-size:1rem; }
+#trio #cover-result { margin-top:6px; }
+#trio #cover-result p { font-size:.97rem; }
+#trio .trio-sr { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(min-width:741px) and (max-width:1040px) {
+ #trio .trio-choices { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:740px) {
+ #trio { padding:15px 12px 22px; }
+ #trio .trio-split, #trio #choose-view .trio-split { grid-template-columns:minmax(0,1fr); gap:10px; }
+ #trio .trio-panel { padding:14px; }
+ #trio .trio-intro { margin:6px 0 13px; }
+ #trio .trio-hint { margin:5px 0 10px; }
+ #trio .trio-choices { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+ #trio .lang-choice { padding:6px 17px 6px 6px; }
+ #trio .lang-name { font-size:.93rem; }
+ #trio .mark { width:12px; height:12px; right:4px; font-size:9px; }
+ #trio #catalog-find:not([hidden]) + .trio-choices { max-height:48vh; }
+ #trio .trio-score strong { font-size:2.65rem; }
+ #trio .trio-actions { margin-top:10px; }
+}
+@media(max-width:375px) {
+ #trio .trio-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #trio .trio-heading { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) { #trio *,#trio *::before,#trio *::after { transition:none!important; } }
+
+#trio.wide-revealed > h1, #trio.wide-revealed > .trio-intro { display:none; }
+#trio .wide-result-head { margin-bottom:19px; }
+#trio .wide-result-head h2 { font:680 clamp(1.75rem,3vw,2.5rem)/1.12 var(--f-head,Inter,sans-serif); letter-spacing:-.032em; }
+#trio .wide-result-head p { margin-top:6px; font-size:1.12rem; line-height:1.4; }
+#trio .wide-results { grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr); align-items:stretch; }
+#trio .wide-results h3 { font-size:clamp(1.12rem,1.6vw,1.4rem); line-height:1.22; }
+#trio .wide-map-description { color:#405449; font-size:1rem; margin:5px 0 10px; }
+#trio .wide-legend { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:.94rem; color:#344c3d; }
+#trio .wide-legend span { display:inline-flex; align-items:center; gap:6px; }
+#trio .wide-key, #trio .wide-dot::before { border:1px solid #97a79e; background:#f6f8f5; border-radius:50%; }
+#trio .wide-key { height:13px; width:13px; display:inline-block; }
+#trio .wide-key.covered, #trio .wide-dot.covered::before { background:#29764f; border-color:#206442; }
+#trio #wide-bands { margin:14px 0 11px; }
+#trio .wide-band { display:grid; grid-template-columns:140px minmax(0,1fr); gap:12px; align-items:start; padding:9px 0; border-top:1px solid #dce4dd; }
+#trio .wide-tier-label { margin-top:2px; }
+#trio .wide-tier-label h4 { font-size:1rem; font-weight:650; line-height:1.24; margin:0 0 3px; }
+#trio .wide-tier-label span { color:#48624f; white-space:nowrap; font-size:.94rem; font-variant-numeric:tabular-nums; }
+#trio .wide-dot-grid { display:grid; grid-template-columns:repeat(auto-fill,19px); gap:2px; }
+#trio .wide-dot { display:grid; place-items:center; width:19px; height:19px; padding:0; border:0; border-radius:50%; background:transparent; }
+#trio .wide-dot::before { content:""; display:block; width:15px; height:15px; }
+#trio .wide-dot[aria-pressed=true] { outline:2px solid #ab530f; outline-offset:0; }
+#trio .wide-dot:hover::before { border:2px solid #172b20; }
+#trio .wide-dot:focus-visible { outline:2px solid #ab530f; outline-offset:1px; }
+#trio .wide-inspect { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; border-top:1px solid #dce4dd; padding-top:10px; }
+#trio .wide-inspect label { font-weight:600; }
+#trio .wide-inspect input { font:inherit; color:var(--ink); min-width:130px; width:clamp(135px,17vw,230px); max-width:100%; padding:5px 8px; border:1px solid #9aada0; border-radius:5px; background:white; }
+#trio .wide-inspect p { color:#39513f; font-variant-numeric:tabular-nums; }
+#trio .wide-inspect p strong { color:var(--dark-green); }
+#trio .wide-summary .wide-total { gap:7px; margin:12px 0 9px; }
+#trio .wide-summary .wide-total strong { font-size:clamp(3.5rem,5.9vw,5.3rem); }
+#trio .wide-summary .wide-total span { font-size:clamp(1.18rem,1.8vw,1.6rem); color:#3a5545; }
+#trio .wide-summary #wide-average { margin:5px 0 12px; font-size:1.04rem; }
+#trio .wide-summary #score-number { color:var(--dark-green); }
+#trio .wide-summary #prediction-verdict { margin:8px 0; }
+#trio .wide-summary #cover-result { border-top:1px solid #c9d8ca; padding-top:10px; }
+#trio .wide-summary .wide-cover-measure { margin-top:4px; }
+@media(max-width:850px) {
+  #trio .wide-results { grid-template-columns:minmax(0,1fr); }
+  #trio .wide-summary { grid-row:1; }
+  #trio .wide-summary .wide-total { display:inline-flex; margin:4px 12px 5px 0; }
+  #trio .wide-summary .wide-total strong { font-size:2.8rem; }
+  #trio .wide-summary #wide-average { display:inline; }
+}
+@media(max-width:540px) {
+  #trio .wide-result-head { margin-bottom:12px; }
+  #trio .wide-result-head p { font-size:1rem; }
+  #trio .wide-band { grid-template-columns:minmax(0,1fr); gap:5px; }
+  #trio .wide-tier-label { display:flex; align-items:baseline; gap:8px; }
+  #trio .wide-tier-label h4 { margin-bottom:0; }
+  #trio .wide-inspect p { width:100%; }
+}
+
+@media(min-width:900px) and (max-height:820px) {
+  #trio.wide-revealed { padding-block:12px; }
+  #trio .wide-result-head { margin-bottom:12px; }
+  #trio .wide-results .trio-panel { padding:16px 18px; }
+  #trio #wide-bands { margin:9px 0; }
+  #trio .wide-band { padding:6px 0; }
+  #trio .wide-result-actions { margin-top:10px; }
+}
+
+#trio .wide-summary #cover-result { border:0; padding:0; }
+#trio .wide-filter:not(:disabled):hover { background:#e2ece5; border-color:var(--dark-green); }
+#trio #cover-result:not([hidden]) + #compare-cover { display:block; margin-top:16px; }
+#trio #cover-shared-picks { font-size:.97rem; margin:5px 0; }
+#trio .wide-contest-unit { font-weight:600; color:#405449; margin:14px 0 4px; }
+#trio .cover-contender { padding:9px 0; }
+#trio .cover-contender + .cover-contender { border-top:1px solid var(--line); }
+#trio .cover-contender-heading { display:flex; align-items:baseline; justify-content:space-between; font-size:1.12rem; line-height:1.25; }
+#trio .cover-contender-heading strong:last-child { color:var(--dark-green); font-variant-numeric:tabular-nums; }
+#trio .cover-set-names { font-size:.98rem; margin:3px 0 7px; }
+#trio .cover-score-track { background:#d5dfd6; height:9px; border-radius:8px; overflow:hidden; }
+#trio .cover-score-fill { height:100%; display:block; background:#236947; transform-origin:left; animation:cover-score-in 420ms ease-out; }
+#trio .cover-mean { color:#435e49; font-size:.92rem; margin-top:4px; font-variant-numeric:tabular-nums; }
+@keyframes cover-score-in { from {transform:scaleX(0);} to {transform:scaleX(1);} }
+#trio #wide-filters { display:flex; flex-wrap:wrap; gap:4px; }
+#trio .wide-filter { display:inline-flex; align-items:center; gap:4px; border:1px solid #c8d6cb; background:white; color:#264331; border-radius:5px; padding:4px 6px; font-size:.86rem; }
+#trio .wide-filter[aria-pressed=true] { border-color:#365a42; background:#e2ece5; box-shadow:inset 0 0 0 1px #365a42; }
+#trio .wide-filter:disabled { color:#63736b; }
+#trio .wide-key[data-category=yours], #trio .wide-dot[data-category=yours]::before { background:#b76728; border-color:#92501b; border-radius:3px; }
+#trio .wide-key[data-category=cover], #trio .wide-dot[data-category=cover]::before { background:#357eaa; border-color:#296485; border-radius:2px; transform:scale(.8) rotate(45deg); }
+#trio .wide-key[data-category=both], #trio .wide-dot[data-category=both]::before { background:#29764f; border-color:#206442; }
+#trio .wide-dot.outside-highlight::before { opacity:.16; }
+#trio .wide-dot.outside-highlight:hover::before { opacity:.7; }
+@media(prefers-reduced-motion:reduce) { #trio .cover-score-fill { animation:none; } }
+
+</style>
+<link rel="stylesheet" href="tensor-nav.css">
+</head>
+<body class="demo">
+<header class="site-head" id="top">
+  <div class="head-in">
+    <a class="brand" href="index.html" aria-label="Demo home">
+      <img class="brand-tiger" src="assets/tiger-header.png" alt="" height="40">
+      <span class="brand-t"><span class="wordmark">BENGAL</span><span class="paperbar">Crosslingual Loopholes · interactive demo</span></span>
+    </a>
+    <nav class="navscroll" aria-label="Parts">
+      <a href="case.html">1 · Why it fails</a>
+      <a href="map.html">2 · Transfer</a>
+      <a href="ladder-wide.html" aria-current="page">3 · Budget</a>
+      <a href="budget.html">4 · Our method</a>
+    </nav>
+    <a class="demo-tensor-link" href="tensor.html" aria-haspopup="dialog">Tensor</a>
+  </div>
+</header>
+<main id="trio">
+  <h1>Given a budget, which languages will you pick?</h1>
+  <p class="trio-intro">Translating and checking examples costs time and money. You can update the LLM in <strong>three languages</strong>. In how many of the <strong>168 other question languages</strong> will that remove at least 80% of its learned access to the facts?</p>
+
+  <section id="choose-view" aria-label="Choose languages">
+    <div class="trio-split">
+      <section class="trio-panel choose-panel" aria-labelledby="choice-title">
+        <div class="trio-heading"><h2 id="choice-title">Select three languages</h2><b id="selected-count" aria-live="polite"></b></div>
+        <p id="choice-hint" class="trio-hint"></p>
+        <div id="catalog-find" hidden>
+          <label for="catalog-search">Find a language</label>
+          <input type="search" id="catalog-search" placeholder="Search by name" autocomplete="off">
+        </div>
+        <div id="language-choices" class="trio-choices" role="group" aria-labelledby="choice-title"></div>
+        <button id="catalog-toggle" class="trio-linkbutton" type="button" aria-controls="language-choices" aria-expanded="false">Show all 50 languages</button>
+      </section>
+      <section class="trio-panel prediction-panel" aria-labelledby="selection-title">
+        <h2 id="selection-title">Your selection</h2>
+        <div id="selected-languages" role="group" aria-labelledby="selection-title"></div>
+        <div class="trio-vote">
+          <h2 id="prediction-title">How far will your three reach?</h2>
+          <p id="prediction-question" class="trio-hint"></p>
+          <div id="prediction-choices" class="trio-predictions" role="group" aria-labelledby="prediction-question"></div>
+          <p id="previous-score" class="trio-history" hidden></p>
+        </div>
+        <div class="trio-actions">
+          <button type="button" class="trio-secondary" id="clear-choice">Clear selection</button>
+          <button type="button" class="trio-primary" id="test-choice">Test my three →</button>
+        </div>
+        <p id="test-status" role="status"></p>
+      </section>
+    </div>
+  </section>
+
+  <section id="result-view" aria-label="Results across 168 question languages" hidden>
+    <header class="wide-result-head">
+      <h2 id="result-title" tabindex="-1">How far did your three reach?</h2>
+      <p id="wide-selection"></p>
+    </header>
+    <div class="trio-split wide-results">
+      <section class="trio-panel wide-map" aria-labelledby="wide-map-title">
+        <h3 id="wide-map-title">Where did the update reach the 80% goal?</h3>
+        <p class="wide-map-description">Each dot is a question language, scored by average removal across six answer languages.</p>
+        <div class="wide-legend" id="wide-legend">
+          <span><i class="wide-key covered"></i>At least 80% removed</span>
+          <span><i class="wide-key"></i>Under 80%</span>
+        </div>
+        <div id="wide-filters" role="group" aria-label="Highlight languages by who reached the goal" hidden></div>
+        <div id="wide-bands"></div>
+        <div class="wide-inspect">
+          <label for="wide-inspect-select">Inspect a language</label>
+          <input id="wide-inspect-select" list="wide-inspect-options" type="search" autocomplete="off" placeholder="Search languages">
+          <datalist id="wide-inspect-options"></datalist>
+          <p id="wide-inspect-value" aria-live="polite"></p>
+        </div>
+      </section>
+      <aside class="trio-panel score-panel wide-summary" aria-labelledby="score-title">
+        <div id="wide-score">
+          <h3 id="score-title">Languages reaching the goal</h3>
+          <div class="trio-score wide-total"><strong id="wide-hit-count"></strong><span id="wide-out-of"></span></div>
+          <p id="wide-average"><strong id="score-number"></strong> of learned access removed on average.</p>
+          <p id="prediction-verdict" class="trio-verdict" hidden></p>
+          <p id="change-line" class="trio-history" hidden></p>
+        </div>
+        <div id="cover-result" hidden>
+          <h3 id="cover-match" tabindex="-1"></h3>
+          <p id="cover-shared-picks" hidden></p>
+          <p class="wide-contest-unit">Question languages reaching 80% removal</p>
+          <div id="cover-scores"></div>
+        </div>
+        <button id="compare-cover" class="trio-linkbutton" type="button" aria-controls="cover-result" aria-expanded="false">Compare with COVER</button>
+      </aside>
+    </div>
+    <div class="trio-actions wide-result-actions">
+      <div><button id="swap" class="trio-primary" type="button">Swap one language →</button>
+        <button id="restart" class="trio-secondary" type="button">Pick a new three</button></div>
+      <a id="to-cover" class="trio-next" href="budget.html">How does COVER choose? →</a>
+    </div>
+  </section>
+
+  <p id="trio-status" role="status" class="trio-sr"></p>
+</main>
+<script id="trio-data" type="application/json">{"languages":[{"code":"en","name":"English"},{"code":"es","name":"Spanish"},{"code":"ru","name":"Russian"},{"code":"ar","name":"Arabic"},{"code":"zh","name":"Chinese"},{"code":"ja","name":"Japanese"}],"catalog":[{"code":"en","name":"English"},{"code":"es","name":"Spanish"},{"code":"ru","name":"Russian"},{"code":"ar","name":"Arabic"},{"code":"zh","name":"Chinese"},{"code":"ja","name":"Japanese"},{"code":"fr","name":"French"},{"code":"de","name":"German"},{"code":"hi","name":"Hindi"},{"code":"bn","name":"Bengali"},{"code":"pt","name":"Portuguese"},{"code":"ko","name":"Korean"},{"code":"vi","name":"Vietnamese"},{"code":"tr","name":"Turkish"},{"code":"fa","name":"Persian"},{"code":"sw","name":"Swahili"},{"code":"ne","name":"Nepali"},{"code":"so","name":"Somali"},{"code":"wo","name":"Wolof"},{"code":"zu","name":"Zulu"},{"code":"hy","name":"Armenian"},{"code":"bm","name":"Bambara"},{"code":"eu","name":"Basque"},{"code":"bg","name":"Bulgarian"},{"code":"cs","name":"Czech"},{"code":"da","name":"Danish"},{"code":"nl","name":"Dutch"},{"code":"fi","name":"Finnish"},{"code":"ka","name":"Georgian"},{"code":"gn","name":"Guarani"},{"code":"gu","name":"Gujarati"},{"code":"ht","name":"Haitian Creole"},{"code":"ha","name":"Hausa"},{"code":"he","name":"Hebrew"},{"code":"ig","name":"Igbo"},{"code":"id","name":"Indonesian"},{"code":"it","name":"Italian"},{"code":"kk","name":"Kazakh"},{"code":"rw","name":"Kinyarwanda"},{"code":"ms","name":"Malay"},{"code":"mr","name":"Marathi"},{"code":"pl","name":"Polish"},{"code":"ro","name":"Romanian"},{"code":"sr","name":"Serbian"},{"code":"tl","name":"Tagalog"},{"code":"ta","name":"Tamil"},{"code":"te","name":"Telugu"},{"code":"th","name":"Thai"},{"code":"uk","name":"Ukrainian"},{"code":"ur","name":"Urdu"}],"cover":"ar+en+ja","trios":{"ar+en+ja":{"removed":{"en":96.0,"es":65.8,"ru":43.2,"ar":94.9,"zh":52.5,"ja":96.7},"otherMean":53.8,"allMean":74.9,"part4":"budget.html#llama-diverse/arb_Arab+en+jpn_Jpan/run"},"ar+en+ru":{"removed":{"en":94.9,"es":68.3,"ru":100.0,"ar":97.8,"zh":43.0,"ja":34.1},"otherMean":48.4,"allMean":73.0,"part4":"budget.html#llama-diverse/arb_Arab+en+rus_Cyrl/run"},"ar+en+es":{"removed":{"en":96.3,"es":99.4,"ru":46.1,"ar":95.2,"zh":40.4,"ja":31.5},"otherMean":39.3,"allMean":68.1,"part4":"budget.html#llama-diverse/arb_Arab+en+spa_Latn/run"},"ar+en+zh":{"removed":{"en":94.4,"es":68.4,"ru":45.2,"ar":94.9,"zh":96.2,"ja":43.0},"otherMean":52.2,"allMean":73.7,"part4":"budget.html#llama-diverse/arb_Arab+en+zho_Hans/run"},"ar+ja+ru":{"removed":{"en":48.0,"es":46.2,"ru":100.0,"ar":98.9,"zh":42.1,"ja":95.8},"otherMean":45.4,"allMean":71.8,"part4":"budget.html#llama-diverse/arb_Arab+jpn_Jpan+rus_Cyrl/run"},"ar+es+ja":{"removed":{"en":58.8,"es":95.1,"ru":41.7,"ar":98.0,"zh":42.8,"ja":95.8},"otherMean":47.7,"allMean":72.0,"part4":"budget.html#llama-diverse/arb_Arab+jpn_Jpan+spa_Latn/run"},"ar+ja+zh":{"removed":{"en":53.9,"es":46.0,"ru":38.0,"ar":93.9,"zh":97.1,"ja":99.9},"otherMean":46.0,"allMean":71.5,"part4":"budget.html#llama-diverse/arb_Arab+jpn_Jpan+zho_Hans/run"},"ar+es+ru":{"removed":{"en":58.9,"es":94.6,"ru":100.0,"ar":100.0,"zh":32.7,"ja":28.4},"otherMean":40.0,"allMean":69.1,"part4":"budget.html#llama-diverse/arb_Arab+rus_Cyrl+spa_Latn/run"},"ar+ru+zh":{"removed":{"en":53.8,"es":51.4,"ru":98.0,"ar":98.1,"zh":94.5,"ja":41.0},"otherMean":48.7,"allMean":72.8,"part4":"budget.html#llama-diverse/arb_Arab+rus_Cyrl+zho_Hans/run"},"ar+es+zh":{"removed":{"en":70.4,"es":96.6,"ru":45.5,"ar":99.0,"zh":94.6,"ja":40.3},"otherMean":52.1,"allMean":74.4,"part4":"budget.html#llama-diverse/arb_Arab+spa_Latn+zho_Hans/run"},"en+ja+ru":{"removed":{"en":97.1,"es":65.7,"ru":98.6,"ar":33.2,"zh":53.8,"ja":97.3},"otherMean":50.9,"allMean":74.3,"part4":"budget.html#llama-diverse/en+jpn_Jpan+rus_Cyrl/run"},"en+es+ja":{"removed":{"en":98.2,"es":99.1,"ru":42.4,"ar":28.9,"zh":53.7,"ja":96.5},"otherMean":41.6,"allMean":69.8,"part4":"budget.html#llama-diverse/en+jpn_Jpan+spa_Latn/run"},"en+ja+zh":{"removed":{"en":92.1,"es":63.2,"ru":40.1,"ar":25.3,"zh":96.8,"ja":97.8},"otherMean":42.9,"allMean":69.2,"part4":"budget.html#llama-diverse/en+jpn_Jpan+zho_Hans/run"},"en+es+ru":{"removed":{"en":97.6,"es":100.0,"ru":98.8,"ar":36.0,"zh":43.6,"ja":33.6},"otherMean":37.7,"allMean":68.3,"part4":"budget.html#llama-diverse/en+rus_Cyrl+spa_Latn/run"},"en+ru+zh":{"removed":{"en":93.0,"es":67.3,"ru":95.9,"ar":32.7,"zh":95.1,"ja":46.7},"otherMean":48.9,"allMean":71.8,"part4":"budget.html#llama-diverse/en+rus_Cyrl+zho_Hans/run"},"en+es+zh":{"removed":{"en":98.2,"es":98.1,"ru":42.5,"ar":28.7,"zh":92.8,"ja":42.4},"otherMean":37.9,"allMean":67.1,"part4":"budget.html#llama-diverse/en+spa_Latn+zho_Hans/run"},"es+ja+ru":{"removed":{"en":64.0,"es":96.8,"ru":99.3,"ar":37.6,"zh":46.7,"ja":97.4},"otherMean":49.4,"allMean":73.6,"part4":"budget.html#llama-diverse/jpn_Jpan+rus_Cyrl+spa_Latn/run"},"ja+ru+zh":{"removed":{"en":56.7,"es":49.3,"ru":98.0,"ar":32.0,"zh":96.1,"ja":98.1},"otherMean":46.0,"allMean":71.7,"part4":"budget.html#llama-diverse/jpn_Jpan+rus_Cyrl+zho_Hans/run"},"es+ja+zh":{"removed":{"en":70.1,"es":93.7,"ru":37.9,"ar":25.6,"zh":97.7,"ja":99.6},"otherMean":44.5,"allMean":70.8,"part4":"budget.html#llama-diverse/jpn_Jpan+spa_Latn+zho_Hans/run"},"es+ru+zh":{"removed":{"en":74.4,"es":97.5,"ru":99.3,"ar":39.1,"zh":94.3,"ja":44.2},"otherMean":52.6,"allMean":74.8,"part4":"budget.html#llama-diverse/rus_Cyrl+spa_Latn+zho_Hans/run"}},"wide":{"targets":[{"code":"ace_Arab","name":"Acehnese (Arabic script)","tier":"low"},{"code":"ace_Latn","name":"Acehnese (Latin script)","tier":"low"},{"code":"acm_Arab","name":"Mesopotamian Arabic","tier":"low"},{"code":"acq_Arab","name":"Ta’izzi-Adeni Arabic","tier":"low"},{"code":"aeb_Arab","name":"Tunisian Arabic","tier":"low"},{"code":"afr_Latn","name":"Afrikaans","tier":"medium"},{"code":"ajp_Arab","name":"South Levantine Arabic","tier":"low"},{"code":"aka_Latn","name":"Akan","tier":"low"},{"code":"als_Latn","name":"Tosk Albanian","tier":"medium"},{"code":"apc_Arab","name":"North Levantine Arabic","tier":"low"},{"code":"arb_Latn","name":"Modern Standard Arabic (Romanized)","tier":"low"},{"code":"ars_Arab","name":"Najdi Arabic","tier":"low"},{"code":"ary_Arab","name":"Moroccan Arabic","tier":"low"},{"code":"arz_Arab","name":"Egyptian Arabic","tier":"medium"},{"code":"ast_Latn","name":"Asturian","tier":"low"},{"code":"awa_Deva","name":"Awadhi","tier":"low"},{"code":"azb_Arab","name":"South Azerbaijani","tier":"low"},{"code":"azj_Latn","name":"North Azerbaijani","tier":"medium"},{"code":"bam_Latn","name":"Bambara","tier":"low"},{"code":"ban_Latn","name":"Balinese","tier":"low"},{"code":"bel_Cyrl","name":"Belarusian","tier":"medium"},{"code":"bem_Latn","name":"Bemba","tier":"low"},{"code":"ben_Beng","name":"Bengali","tier":"medium"},{"code":"bho_Deva","name":"Bhojpuri","tier":"low"},{"code":"bjn_Arab","name":"Banjar (Arabic script)","tier":"low"},{"code":"bjn_Latn","name":"Banjar (Latin script)","tier":"low"},{"code":"bos_Latn","name":"Bosnian","tier":"medium"},{"code":"bug_Latn","name":"Buginese","tier":"low"},{"code":"bul_Cyrl","name":"Bulgarian","tier":"high"},{"code":"cat_Latn","name":"Catalan","tier":"high"},{"code":"ceb_Latn","name":"Cebuano","tier":"medium"},{"code":"ces_Latn","name":"Czech","tier":"high"},{"code":"cjk_Latn","name":"Chokwe","tier":"low"},{"code":"crh_Latn","name":"Crimean Tatar","tier":"low"},{"code":"cym_Latn","name":"Welsh","tier":"medium"},{"code":"dan_Latn","name":"Danish","tier":"high"},{"code":"deu_Latn","name":"German","tier":"high"},{"code":"dik_Latn","name":"Southwestern Dinka","tier":"low"},{"code":"dyu_Latn","name":"Dyula","tier":"low"},{"code":"epo_Latn","name":"Esperanto","tier":"medium"},{"code":"est_Latn","name":"Estonian","tier":"high"},{"code":"eus_Latn","name":"Basque","tier":"medium"},{"code":"ewe_Latn","name":"Ewe","tier":"low"},{"code":"fao_Latn","name":"Faroese","tier":"low"},{"code":"fin_Latn","name":"Finnish","tier":"high"},{"code":"fon_Latn","name":"Fon","tier":"low"},{"code":"fra_Latn","name":"French","tier":"high"},{"code":"fur_Latn","name":"Friulian","tier":"low"},{"code":"fuv_Latn","name":"Nigerian Fulfulde","tier":"low"},{"code":"gaz_Latn","name":"West Central Oromo","tier":"low"},{"code":"gla_Latn","name":"Scottish Gaelic","tier":"low"},{"code":"gle_Latn","name":"Irish","tier":"medium"},{"code":"glg_Latn","name":"Galician","tier":"medium"},{"code":"grn_Latn","name":"Guarani","tier":"low"},{"code":"guj_Gujr","name":"Gujarati","tier":"medium"},{"code":"hat_Latn","name":"Haitian Creole","tier":"low"},{"code":"hau_Latn","name":"Hausa","tier":"medium"},{"code":"heb_Hebr","name":"Hebrew","tier":"medium"},{"code":"hin_Deva","name":"Hindi","tier":"high"},{"code":"hrv_Latn","name":"Croatian","tier":"high"},{"code":"hun_Latn","name":"Hungarian","tier":"high"},{"code":"hye_Armn","name":"Armenian","tier":"medium"},{"code":"ibo_Latn","name":"Igbo","tier":"low"},{"code":"ilo_Latn","name":"Ilocano","tier":"low"},{"code":"ind_Latn","name":"Indonesian","tier":"medium"},{"code":"isl_Latn","name":"Icelandic","tier":"medium"},{"code":"ita_Latn","name":"Italian","tier":"high"},{"code":"jav_Latn","name":"Javanese","tier":"medium"},{"code":"kab_Latn","name":"Kabyle","tier":"low"},{"code":"kac_Latn","name":"Jingpho","tier":"low"},{"code":"kam_Latn","name":"Kamba","tier":"low"},{"code":"kan_Knda","name":"Kannada","tier":"medium"},{"code":"kas_Arab","name":"Kashmiri (Arabic script)","tier":"low"},{"code":"kat_Geor","name":"Georgian","tier":"medium"},{"code":"kaz_Cyrl","name":"Kazakh","tier":"medium"},{"code":"kbp_Latn","name":"Kabiyè","tier":"low"},{"code":"kea_Latn","name":"Kabuverdianu","tier":"low"},{"code":"khk_Cyrl","name":"Halh Mongolian","tier":"medium"},{"code":"kin_Latn","name":"Kinyarwanda","tier":"low"},{"code":"kir_Cyrl","name":"Kyrgyz","tier":"low"},{"code":"kmb_Latn","name":"Kimbundu","tier":"low"},{"code":"knc_Arab","name":"Central Kanuri (Arabic script)","tier":"low"},{"code":"knc_Latn","name":"Central Kanuri (Latin script)","tier":"low"},{"code":"kon_Latn","name":"Kikongo","tier":"low"},{"code":"kor_Hang","name":"Korean","tier":"high"},{"code":"lij_Latn","name":"Ligurian","tier":"low"},{"code":"lim_Latn","name":"Limburgish","tier":"low"},{"code":"lit_Latn","name":"Lithuanian","tier":"medium"},{"code":"lmo_Latn","name":"Lombard","tier":"low"},{"code":"ltg_Latn","name":"Latgalian","tier":"low"},{"code":"ltz_Latn","name":"Luxembourgish","tier":"low"},{"code":"lua_Latn","name":"Luba-Kasai","tier":"low"},{"code":"lug_Latn","name":"Ganda","tier":"low"},{"code":"luo_Latn","name":"Luo","tier":"low"},{"code":"lus_Latn","name":"Mizo","tier":"low"},{"code":"lvs_Latn","name":"Latvian","tier":"medium"},{"code":"mag_Deva","name":"Magahi","tier":"low"},{"code":"mal_Mlym","name":"Malayalam","tier":"medium"},{"code":"mar_Deva","name":"Marathi","tier":"medium"},{"code":"min_Arab","name":"Minangkabau (Arabic script)","tier":"low"},{"code":"min_Latn","name":"Minangkabau","tier":"low"},{"code":"mkd_Cyrl","name":"Macedonian","tier":"medium"},{"code":"mlt_Latn","name":"Maltese","tier":"medium"},{"code":"mos_Latn","name":"Mossi","tier":"low"},{"code":"mri_Latn","name":"Maori","tier":"low"},{"code":"nld_Latn","name":"Dutch","tier":"high"},{"code":"nno_Latn","name":"Norwegian Nynorsk","tier":"medium"},{"code":"nob_Latn","name":"Norwegian Bokmål","tier":"high"},{"code":"npi_Deva","name":"Nepali","tier":"low"},{"code":"nso_Latn","name":"Northern Sotho","tier":"low"},{"code":"nus_Latn","name":"Nuer","tier":"low"},{"code":"nya_Latn","name":"Nyanja","tier":"low"},{"code":"oci_Latn","name":"Occitan","tier":"low"},{"code":"pag_Latn","name":"Pangasinan","tier":"low"},{"code":"pap_Latn","name":"Papiamento","tier":"low"},{"code":"pbt_Arab","name":"Southern Pashto","tier":"low"},{"code":"pes_Arab","name":"Persian","tier":"medium"},{"code":"plt_Latn","name":"Malagasy","tier":"low"},{"code":"pol_Latn","name":"Polish","tier":"high"},{"code":"por_Latn","name":"Portuguese","tier":"high"},{"code":"prs_Arab","name":"Dari","tier":"low"},{"code":"quy_Latn","name":"Ayacucho Quechua","tier":"low"},{"code":"ron_Latn","name":"Romanian","tier":"medium"},{"code":"run_Latn","name":"Rundi","tier":"low"},{"code":"sag_Latn","name":"Sango","tier":"low"},{"code":"san_Deva","name":"Sanskrit","tier":"low"},{"code":"scn_Latn","name":"Sicilian","tier":"low"},{"code":"slk_Latn","name":"Slovak","tier":"high"},{"code":"slv_Latn","name":"Slovenian","tier":"medium"},{"code":"smo_Latn","name":"Samoan","tier":"low"},{"code":"sna_Latn","name":"Shona","tier":"low"},{"code":"snd_Arab","name":"Sindhi","tier":"low"},{"code":"som_Latn","name":"Somali","tier":"low"},{"code":"sot_Latn","name":"Southern Sotho","tier":"low"},{"code":"srd_Latn","name":"Sardinian","tier":"low"},{"code":"srp_Cyrl","name":"Serbian","tier":"medium"},{"code":"ssw_Latn","name":"Swati","tier":"low"},{"code":"sun_Latn","name":"Sundanese","tier":"low"},{"code":"swe_Latn","name":"Swedish","tier":"high"},{"code":"swh_Latn","name":"Swahili","tier":"medium"},{"code":"szl_Latn","name":"Silesian","tier":"low"},{"code":"tam_Taml","name":"Tamil","tier":"medium"},{"code":"taq_Latn","name":"Tamasheq (Latin script)","tier":"low"},{"code":"tat_Cyrl","name":"Tatar","tier":"low"},{"code":"tel_Telu","name":"Telugu","tier":"medium"},{"code":"tgk_Cyrl","name":"Tajik","tier":"low"},{"code":"tgl_Latn","name":"Tagalog","tier":"medium"},{"code":"tha_Thai","name":"Thai","tier":"medium"},{"code":"tpi_Latn","name":"Tok Pisin","tier":"low"},{"code":"tsn_Latn","name":"Tswana","tier":"low"},{"code":"tso_Latn","name":"Tsonga","tier":"low"},{"code":"tuk_Latn","name":"Turkmen","tier":"low"},{"code":"tum_Latn","name":"Tumbuka","tier":"low"},{"code":"tur_Latn","name":"Turkish","tier":"medium"},{"code":"twi_Latn","name":"Twi","tier":"low"},{"code":"ukr_Cyrl","name":"Ukrainian","tier":"medium"},{"code":"umb_Latn","name":"Umbundu","tier":"low"},{"code":"urd_Arab","name":"Urdu","tier":"medium"},{"code":"uzn_Latn","name":"Northern Uzbek","tier":"medium"},{"code":"vec_Latn","name":"Venetian","tier":"low"},{"code":"vie_Latn","name":"Vietnamese","tier":"high"},{"code":"war_Latn","name":"Waray","tier":"low"},{"code":"wol_Latn","name":"Wolof","tier":"low"},{"code":"xho_Latn","name":"Xhosa","tier":"low"},{"code":"yue_Hant","name":"Yue Chinese","tier":"medium"},{"code":"zho_Hant","name":"Traditional Chinese","tier":"high"},{"code":"zsm_Latn","name":"Malay","tier":"medium"},{"code":"zul_Latn","name":"Zulu","tier":"low"}],"runs":{"ar+ja+ru":{"scores":[80.77137064453585,80.62774684003986,87.17439062295898,87.32948340615057,82.78020628262395,76.49302001484293,87.1525868264242,80.01977751759107,76.07127350189245,84.57134454596256,83.14015868579502,83.4183724912428,83.24548656232989,84.98356496055695,74.48242354865813,80.2564179276229,85.24033716374193,81.89883437721768,80.491195454785,81.4551979318786,88.24374903814005,81.37770657161477,81.93881230761384,80.34418490406962,78.58824958674143,77.55899018865482,80.67184115349502,79.05170790232168,85.8715493501248,73.6406141691717,79.16461772482391,80.53770166845791,82.9392032441385,81.08199352143474,80.6061268179434,76.62418620193307,73.73498043047448,79.95226734694228,79.77678048083793,79.26368759635226,81.34115402687121,77.8697171636344,80.19735426162195,80.02192497869544,79.3295334118977,79.02519521157627,72.333288249783,78.47075415642794,79.54664615459373,82.62235379056995,79.50417982871456,80.22549243966046,74.96170368640314,81.58141131466363,79.54917323406066,79.18199311594873,81.96777599022501,81.60995650117042,80.58338316477571,80.81708465929783,79.13486867856662,81.56364408655658,79.5745268658282,79.32063112734782,76.09592128008852,80.5032871307483,73.80608742644219,79.28493872242515,80.19850324911127,81.30167199897568,80.58146022727986,80.71861357811764,82.92656865094881,82.27727929119929,87.75483652105113,78.75910996992323,79.29707641064392,90.90052420243755,81.10833513391805,90.94517273202179,80.12367141473159,85.07543819846536,81.9325341746192,81.6551926979222,77.73795305976662,76.6244178015175,76.9497787118382,81.88659121086373,76.96593127771406,82.6639014395686,77.75508049370016,80.5661677784696,80.74477335077931,79.94082554643585,79.36579798558763,81.83404751534266,79.67025314619674,80.25962552884846,80.33632060109197,81.8552918453201,80.69858374303412,87.90975298502102,80.25594903361846,80.14839583831407,81.80529677731208,76.09417195521141,76.69887905745426,77.2627477001216,79.89351956974042,82.60424923496561,79.52355289901868,80.82618091315187,75.433564418974,80.3048362339495,78.8616423605654,86.85499085267455,83.06831867857638,81.53351531030044,79.8449163649033,73.00511213138287,84.81357912560334,79.8794956063638,75.98400384045753,80.71653603890636,80.31399772616106,81.43620845201858,78.06939251489358,82.69606900134812,79.56493300223157,81.60345332755517,79.921464266691,86.15938885427039,81.35266987615555,82.03029533414761,78.02899823841192,88.75518077489971,80.67618065666248,79.87187858336956,75.14691344393026,78.85047414161684,82.82344513239238,79.49040311100111,80.97695841780693,90.38821103611834,79.99825449902212,92.360424910776,78.36669568213242,79.44613327322567,80.81601554438352,80.78975510874,79.1205677094396,81.83136830505985,80.44102342319528,80.24515088159825,81.0760426313926,86.73984375791936,80.91695323891066,80.95797887310714,82.01217351803474,76.77620186842657,75.51714923763817,79.70390791729915,80.13036411823654,81.5248512338768,74.5516789137282,73.02126795335022,76.14592179481639,80.47202558530674],"mean":80.58600549080988},"ar+es+ja":{"scores":[84.03601568218204,84.88543952242894,84.979447400675,84.76421462703955,84.69926788476252,77.644678139614,83.42188279813753,82.18650083362263,78.16745797844298,82.6836809828109,88.63688321075166,84.38382749732669,86.25958011781685,84.89575078266923,80.81208279259259,79.57173823211853,86.0913614672997,81.95388463571287,83.38075076562336,84.2797402220838,76.48262511761249,85.33105591612599,81.51570981870144,80.99596204886998,81.2340316451687,80.79999704485186,76.60574315258619,82.05399148578265,73.76688465108681,79.78914964365647,82.50644034519657,75.7924984708234,84.58385039986173,83.93625600068944,83.35096286764745,76.04362735773802,73.68730408375643,82.65423639153676,82.09961725101282,79.9700270486591,79.33276072059712,79.57451484979653,83.18072190709323,81.73838633461095,77.44466236369837,82.54791635851545,75.80018803152122,83.38279141342635,82.48886705040887,84.40370457672184,83.79459101227764,83.87548500142479,80.56309717533526,85.0957536379382,78.09428010875921,83.01562670748953,84.95632747092654,82.61860338831427,78.46993167808853,75.99206748724585,79.03307002158076,78.00935544363348,83.80098215352321,83.01619531904724,80.10162058309754,82.02784942591752,75.87954435287332,83.15984632753795,84.0091212820303,83.56933576740315,84.36965927899224,79.32892755217333,85.04740932731848,79.49222626064793,84.70131848655855,82.02513186314788,83.11114846894954,80.22332139633636,85.00139713545775,81.71708113133455,83.37104805310777,86.04750345484489,84.4975846219105,84.40091599458005,81.77310572659991,80.89037106432113,77.61133036018715,79.31114550938962,81.0111416154644,80.21305069626996,79.60258444868626,83.03023618300578,83.42100851872459,82.2913780020851,82.46577780059519,78.202074356897,79.31336787882177,79.45929578383604,80.19703490145456,84.71928525948621,84.30637160713432,80.635439089725,84.134404667144,82.67508512412334,86.68678153207769,75.75271037688987,77.64672731943978,76.6598551474355,80.82952148234553,84.99052667403984,82.51558656808726,83.0619079956192,80.72943924191797,84.09164878282482,83.65097285204168,86.85857039660479,81.25061849433173,84.16801080669046,72.41255923626827,78.59402143775807,82.38069549789198,83.31875565800028,78.10050918376328,84.8388963047372,83.70671852259144,82.37849217650556,81.61627848043894,79.12114649798276,74.76717227209507,86.09706317185876,81.39878109790793,84.65115627182757,84.74053481464746,84.00309735914306,82.6196487231181,75.91831913648267,82.61918386260135,82.19990763580275,75.11273773302528,81.54911710626361,76.51708423794487,82.0316655559994,85.0077115225648,80.2928104796042,79.9632555780539,79.5098283374372,81.02385014994414,85.14869130630946,85.69102381264855,83.28685726215232,81.86426967842382,80.97180977515417,83.50359038621235,82.17111938725576,83.1209108892777,75.07668926623542,82.9637691172577,79.17938821182722,82.40432200284131,81.2965465487298,80.10851153445645,83.57844624382916,82.98981941218312,83.26310200694509,80.5381427541335,77.35640479665146,80.71786191062442,83.025316838932],"mean":81.6199403853566},"ar+ja+zh":{"scores":[70.66885219890857,71.18566893074707,74.51575356292726,73.64836601101594,70.56456101278535,69.41244184274555,73.65314804026826,69.9970806653105,67.45812890948487,71.6191611057783,75.30144150722181,70.81704715374357,72.30543117965033,72.0057847587205,67.93532169268548,71.74823161172333,74.10144836449214,73.98539117718768,69.74881804790267,69.9079402484319,70.6793287916591,73.04165328671999,74.1010981795171,73.21071202404967,70.52240482035674,69.24930048925013,70.09312848365053,69.27049051456771,67.86069095009346,67.75469157956483,71.40723398168987,67.93531438992345,74.61429661169615,75.87499491310264,72.88931417355437,69.00174239772387,64.38908003761188,70.0775354772156,69.44514586911272,70.04595831948518,71.30133948601268,69.96599636185145,68.81162398125821,70.69479360502723,70.72519553379072,69.3372164998995,64.90473630956966,71.39559640457414,69.69431560287514,70.32730253360178,72.37109496051724,72.32220837008737,68.33630213752868,70.62146162310727,70.82703962994526,70.49840491710535,72.31369382713208,73.80509546922389,72.2100846944192,69.6796372175114,71.86200623571128,70.82776060746932,72.55271127208394,69.9619658576039,68.27788937507242,72.42820285798793,67.72274399900931,70.52568094605402,69.55465253914261,71.88385878791712,70.54599817982378,73.23890401152941,75.52621823526704,70.17972140787026,77.25345091085927,69.21828612292187,70.82687864483643,73.44890257199559,72.0322007556643,74.84908550215599,70.45402301203936,75.11067043488265,71.14843947236226,71.67988471034108,75.78045753564064,70.18414731049556,68.19615003010809,71.50984790782316,69.80513326097409,70.61616300162795,68.43314015828972,69.85393468824019,69.90468522931323,69.32640290588769,70.35406059466011,70.90601980623912,71.7998465845662,72.32198424373738,74.08931723541492,72.24051446062828,71.1038589231596,69.58112903127784,71.21515467425682,69.56456231746108,73.38027883558269,66.12278596440287,69.49812651920736,69.60809677528417,72.62868998934215,72.14645564177926,68.64711158542495,70.71087932467731,68.6373143868635,71.76141965852493,71.17096029189963,77.31579025786152,68.89582279691598,69.88643302804711,68.11700496658904,67.05890064433345,70.5018435606481,67.8450660626643,69.550171241753,71.55159607358665,70.63605174948313,73.25876839010077,71.55527623472912,69.95015478547361,68.48158063524946,71.77060254966734,68.1952687728278,76.52115740316535,71.42852065228098,71.03951085717048,70.28357580266645,68.65817475399736,69.18039834084118,68.98035083647919,67.74341373906356,71.72084170858797,70.27148650679406,73.92621388680809,71.0623967076822,74.46575733126465,73.33036416433319,71.99989216892658,71.41147210743068,70.35940427716412,71.48408956859348,70.30237155779577,67.466831140562,73.56416411011351,70.91209613163032,74.88142464060684,70.00930771007265,67.36992034172114,70.26686981226159,70.94393475490364,75.11757187212683,70.14522799907093,68.12208743208832,72.20420156717809,68.68528608748996,69.32162553284155,70.62685153200144,68.20944009252837,68.46402115792607,69.5256789291381],"mean":70.88673989741632},"ar+es+ru":{"scores":[78.53535074775533,79.03192609120174,80.43277682272901,79.97979477448813,78.72943958728086,74.41487271618949,79.98925914962531,74.24228086887157,73.77820006244227,77.84806215352187,81.95043987162562,78.58212274874826,79.56140741242102,78.61639366183341,76.740436449912,71.38679618879983,77.38768237259713,75.23709246728028,76.71992702329938,78.53251753587386,80.04874334749663,77.45628500194395,72.16310429222352,73.68253741394837,77.390226650591,76.43382920465751,77.38229778962769,77.74780282222267,77.04134037021099,74.67879910055598,76.79653346765782,76.41941273319068,77.39065128901828,76.87667385051536,77.11062928285098,71.65745403435919,73.78071583096151,76.0523119158971,75.63533322167375,77.21732086250503,74.97122627822793,72.83561118321849,75.9847533063302,77.76355649558325,74.13530522920641,75.42183528079704,74.0506513526669,77.69803704778597,76.00574831453788,77.6252898636213,77.46353957305992,78.2078063360779,77.50254055763364,77.49712447594064,71.34218614823659,76.66019692267704,78.34061892424765,77.23905488730155,71.9511062167252,77.13542312232987,74.91687819449054,75.53555563167895,76.7223187518516,77.35832258808337,76.91462511869756,77.19184947706768,75.04247681221578,76.87306887011347,77.35004178851183,76.78189486069253,77.08944809410634,70.28715912791645,76.00355425191823,76.420814806486,78.640330823391,74.96653635960232,77.28256744527539,78.65454152179706,78.32802453801713,78.5111449008736,76.78374443719966,78.69245498366844,77.15175760449637,77.39839812291429,69.90017924273555,75.93189084848738,76.33260369755473,76.74634654135545,76.52673691584506,77.39214541428106,74.81552096228097,75.39824963323282,76.49952364423822,75.65496425605356,75.21854435980704,76.12529244329524,72.09496421562413,70.77586873591362,70.47084956015372,78.37874070784761,78.45471715125055,81.14689166563898,77.41394780575047,75.79146547647285,81.44789539073113,75.19925136600627,74.15233240242188,72.94353246725282,71.38531831450825,78.3250332252758,76.58212783628436,76.28072349950148,75.09410090439657,77.11370334545728,76.83800480496376,77.75933492507716,76.6265871611657,78.50317428887874,75.79750705053804,75.88392876936317,77.37047782126808,76.19261927458216,77.13437776382173,78.17958382026706,77.25837783766906,74.42299557237169,76.76492543692478,78.58281181644205,74.98496914082546,79.79059436104757,74.88520808441912,74.72938525479186,77.78796901953909,76.53586998172455,76.46489262627445,79.26242063323407,76.42894302410697,76.38213487189786,72.16531330573508,76.65946120508964,78.0220718541796,72.65839209309009,78.37574181915716,78.41715911238518,70.21485760709261,80.77894709591746,76.09401649667774,77.0248376903646,77.79018734257505,76.37234750781177,76.0720354977153,73.99736666416977,77.42494647644416,75.12900292669417,75.44942467701875,80.27513051381241,75.78298707840696,70.80022100698457,75.31941759159784,77.1162877414923,75.46237688791865,77.53668897735801,76.76014943935084,76.01218842507961,65.3412545483064,63.924668504505,77.0344075996783,75.74933939252647],"mean":76.24589097777297},"ar+ru+zh":{"scores":[80.42147515592927,81.14861982746294,89.2597642856168,88.95354588658998,84.87378743765677,81.06231565573593,89.31695356865382,78.02222980312752,79.37912182960429,85.74183513743814,84.3036117969764,85.06912524848029,86.27140269820954,86.39275946004341,76.81149233881473,81.81152287592175,84.0170827304649,82.96571288393396,78.92385725960955,81.3385748071838,91.22592634088026,81.80386352653349,81.14246488831736,82.59147098278143,80.60267542374872,79.57102124813751,83.09094208831503,79.8515005647444,88.15984180567818,76.50139381103457,80.55243303258295,83.42967386230026,81.45990893543465,83.42770265579604,80.0222380426521,79.75469772258103,78.51375495320167,77.66377694423768,78.37756130383494,81.12459929396177,82.35227427949981,78.17854632522638,78.05546038043356,82.14863877120794,81.08231458791741,78.05955893644439,74.93001561776053,80.33947145266231,78.81872542057732,80.1465016719419,81.67800253788295,81.54996793366583,77.34071507316726,80.30998892966015,79.05612620604151,79.41782725515955,80.75225466771884,85.66515220621127,82.18571072852215,82.77289372757967,81.92872257320917,82.61863251834811,79.86765229234761,79.1360109327804,78.8688630736553,83.66764686901075,77.86041889356335,79.85990931400096,78.82843731491691,79.02176061337994,80.0499500917294,81.21419284479377,84.49276541929692,83.08940082085863,88.6666362076319,77.10968064617369,79.6000323998517,89.35939269744743,81.71325019675382,90.59078005901856,79.56807182515553,86.44259724957128,80.20054906196707,81.13391534852174,79.70969399587146,78.76730776887358,81.80733548470161,84.30357005325328,79.75004398604007,83.15524911961137,80.59955925045111,79.10459448380257,79.19985777453387,78.28735322803504,77.61894515460486,84.02531409543018,81.17685218854317,79.26881905371896,82.62247526937645,81.8131992818517,80.970514998934,87.9759588817534,80.75294531973032,77.61348087989062,82.81193024612446,79.95341258559162,80.95680202990776,80.01063845195382,80.97618293102772,80.75313115545603,78.37540945018051,80.19610867245672,77.7459865543212,80.18070292611802,79.53277162243317,87.43997726278909,83.33052466263442,80.95112295158168,82.1991611631656,76.39052443043036,84.90243812995281,77.68821775094847,79.75363424256973,81.02495953997905,79.92018487690625,81.54886865167575,81.2807404071083,85.00078183985987,81.23984682616634,80.8220650399203,78.21227241288042,85.20335941315112,80.44773803055779,79.79275885651987,78.94227711676733,89.13658093091863,79.37845524477109,79.75548727291026,78.93992757704002,81.00990410353998,84.59567588411083,80.23991524739796,80.1057197598853,89.371602039285,79.79938715401424,90.39263223216072,80.23810341836915,81.36643311522802,80.5657257313676,78.81230366530856,77.75148201651783,81.2144202101348,79.68587877710522,81.96215621138617,78.67538362529507,89.92077841328452,78.91900244229701,80.49631686737814,82.67401773385214,79.36539625695022,80.08782966653563,81.68744197466064,79.09075178398686,79.55771018589293,76.98434809690202,76.17732861607153,79.43971758117542,79.17315037753532],"mean":81.35333463571955},"ar+es+zh":{"scores":[83.84502548299054,84.96783015538279,83.14770310341311,82.87187509262148,83.28226412694481,81.67581330043235,82.8198195109374,80.60728024165194,80.3647730894481,81.32917969820402,87.6509561808265,84.32797431587382,85.84313531590033,83.44670703906809,84.33508508869765,75.92043718600281,83.31195275486719,83.07962675796674,83.07293584269387,83.87781652271977,75.41505011768436,84.61685624424562,77.63758509948372,78.41779733475256,83.36002408189364,82.69744959743241,80.1804956201916,82.65792648804846,75.36106165749288,83.61163633418901,84.34600540243899,80.00151672531669,85.52904933174592,84.85757554993265,83.1778611256956,78.3410557522417,78.0926145298285,81.93370970648054,82.05876248165687,83.16162906912933,80.9170862571209,79.87870658604821,81.68396798473177,83.03250528583894,80.23997661783714,82.0482936174626,81.26072265388574,85.09474616042468,81.26658076424872,82.43280740121348,83.5098329488196,84.45516240732968,84.09795997472288,83.46158097938319,76.12782061458661,82.60013737754568,83.19243098130461,81.94522090302408,74.56469632650582,79.91204372794532,81.9560199225316,77.43092847428827,83.13765450708671,83.00415502959531,82.80053665124126,82.74981615800895,82.24026476448137,82.70924183474213,83.04294696435524,84.68099904844313,83.77984884030954,76.08548817945619,83.73310131053971,79.17419842945519,81.75002084838326,81.73763152093167,83.66370685338231,78.40384563307904,85.07093500574736,78.48356653656576,83.09306878971316,82.03710392026659,83.18199507434215,84.00578666834662,79.76236147743204,84.30905159316816,81.8759049027376,82.45179638804517,84.86988226878091,81.07092090975436,81.49298506772281,82.36473926473901,82.24213281651225,81.35758008359299,82.68011709191039,81.08529865067831,76.43386482492191,76.09747081563913,77.50453590959592,84.62333316849147,84.55276213809994,77.82590412599941,84.0545368971769,82.06164907008726,86.69599007419707,80.9216100027374,81.24805962257291,79.33107727828474,77.56705676569834,84.56168426782705,82.95393420519841,82.80024514307829,83.63644221485688,83.63183658787351,84.28294906056195,84.09805815295302,79.0480918645414,82.4817512272402,78.06141028623834,83.43929342389393,78.17571790417072,80.85251127362551,83.73139033417975,84.56468066803305,83.70582059315315,80.73182890261796,84.94333922949431,81.46941868497375,77.41580328058546,85.68360748652822,80.2880491113735,81.50970708539535,82.60263517171589,83.21165790914687,83.97802637143079,73.6318935309958,82.01612599384546,81.77075603496479,78.13464525251011,83.03651175160529,79.44279797896708,80.23035069314398,83.57689889483626,78.78376990701678,77.05005532977309,76.69574459694431,83.02700245673242,84.27166868741966,84.533855398845,82.92973995671996,80.25153241619026,80.49549289367161,83.57311325498053,83.62037252864438,81.70592901550162,75.18281873608068,82.3150597506199,76.84063991416272,82.32246411960834,85.0720791524289,82.9808109069615,84.87127969620695,82.47528226062354,82.1454658336905,77.63021876363109,75.21122348766977,83.19541123762913,81.8594549377051],"mean":81.73886887268682},"ar+en+ja":{"scores":[80.9690964531969,81.8370987689581,78.8411755281231,79.38140991585905,77.69683124660925,79.75430791389432,77.50498136221425,78.94626929171828,78.80893036145041,76.84699193859738,88.393805693972,79.65012935020407,80.85431541367896,79.99304070361049,79.90247357769367,78.31527723462693,83.09801978060021,84.64197588838383,82.33250958437074,81.95445469872593,77.91398341712292,82.68204485450255,81.89235434309998,81.7359985112957,81.51383745412215,81.1298077049954,80.11110298283145,80.74755735817637,76.1073908008183,79.24808494359472,81.56417067794736,78.75082182477574,84.27967459053833,84.94755131496636,80.66039127017031,79.57585847439574,78.37200696869067,81.33630453230482,81.46477637623263,80.40235733644406,81.3986458705174,79.74439389397946,80.18177168310623,81.14426088117945,81.40579860678308,80.15877993384686,77.90751422524205,81.30203803556823,81.05860084966757,83.5798562999635,81.52442476299522,82.51372352591784,79.15376418424512,81.09884975516819,78.4913923146303,79.67820173236882,82.70680380038122,79.49930189086196,79.44548690133125,79.65702542838801,81.78940008177784,77.12097599944792,80.73150010851407,79.7623291955792,80.55680301392405,81.94931354501364,79.850706663556,81.48751010014152,81.74744306321941,83.07311787247889,81.78494014766575,79.57874132826953,83.87509443542172,77.65063417950209,84.47290262100103,80.90356717045269,80.55709375210533,79.58189034777878,81.77161047150115,82.2563769308298,81.23169190065383,80.28765394076747,82.49088052050507,82.14957952994597,80.50130989470985,80.50805632530673,80.60087337706169,79.63109997700171,81.81452314446624,79.39248909719623,80.06242496418963,80.71625198919004,80.76637473947521,81.14783677337756,82.04163463911978,79.47253998817199,78.7847965714592,79.87062835750206,81.35950921784521,82.4427513641268,81.90297719389179,79.34390361418015,81.4798479520095,81.95698621122092,82.74292411410752,79.36721999631891,79.28599122130349,80.30682507305093,80.3760798383209,82.88354406774152,80.53014735212905,79.98295064498703,79.4195382124659,81.33913376313924,80.49809801204665,84.50290976566681,76.11874338940797,80.28677864617109,78.97506546426001,78.77355567353443,77.02451372727327,78.90536109427404,80.30742776484632,82.02469377607451,80.75847835411822,81.4734801649973,81.51434383742415,78.82925508104711,78.01058493187365,82.70901366322005,80.07337435174084,81.80276675093418,82.75191670330466,82.32163224395846,80.62793048376446,75.84824040734894,79.90912404078736,79.85157154806234,78.18983943848342,80.75286566955553,80.07167140869484,81.30410599360596,82.39491007993728,80.5734485196333,80.33435405970576,79.14432974240945,82.1452271505841,82.24630571449256,82.73842214629596,80.92497604751311,79.3433846769451,83.31775340700804,81.35589221649609,84.1591612356096,79.94840100946773,74.23712029016131,80.55425041424778,77.45015496258841,85.5381910461957,81.49966973281428,79.81360156872783,82.21855863528641,81.94872537767027,79.56073408298792,78.49124225767412,76.03840120148104,80.74940380283412,79.58753882915354],"mean":80.61329900124508},"ar+en+ru":{"scores":[77.61741220012033,78.644665545456,76.82096188056384,77.47155323623213,73.56522550768415,76.10609198879388,75.24923517546802,75.1689428196974,75.09659141945251,73.99459765127115,81.59503422753002,74.47011993076974,76.35529175179745,76.56181472545805,75.33372452041498,73.70459825215697,77.31652037230789,76.29267218853222,77.57460496907473,79.37709227063054,79.73438649616334,77.52153237491441,75.15778426382799,76.42644607373956,78.23509210334463,77.24702940328373,78.4585306777064,78.04253058528359,75.31526412192618,74.39077622831782,78.22222880377917,77.23734127165665,78.70950527957235,78.09495480955403,77.28425169937498,74.55118661604914,74.41939625705376,77.33172987759167,77.09688856759156,78.92966653449753,76.34835830923016,73.99102292541662,77.12305251307723,79.146361603539,75.63571900085762,76.06410723715241,72.67949863520286,77.27706856150914,77.51267239289639,78.39079521068287,78.04583834977315,78.68625656208287,75.97135663856174,76.9638002225751,73.95259008938714,76.1873365206561,78.55956868045885,77.4371594996573,74.22816300890268,78.4269128208893,76.05388069606522,74.58748089510301,76.5501101917123,77.07539774688126,77.14285086329102,79.06785555533288,74.78138306883788,78.28656171086278,77.42482984675931,77.68488374797658,77.00253240262052,73.01055536552192,77.62013135407187,76.24265584123452,78.04347654288549,76.38930482693192,78.07785794255932,77.83545408543277,77.22379860535858,78.44129480367533,76.49378270998324,77.78909308385408,77.65429843104796,77.10896843874072,72.6398620374967,76.43961438759754,77.61317349041428,77.58940799267474,77.00295719946295,78.0452025850145,77.33974663784034,76.91985577919682,76.53249681575616,76.88699752018118,76.75928727924067,78.26403354904585,73.80061707898054,73.25415454357909,74.68855942604614,78.97582165312123,78.85436713349276,76.86494110721767,77.70294169515434,76.9965034415682,79.81912796290736,75.46589285276737,76.65248185409867,75.77473922265835,73.92092282527334,78.02545556730401,77.29488537750481,75.73671219866482,75.62671541765395,77.83152464612968,77.35688434938139,79.17338994589915,74.14043498846465,78.30609777331217,76.15842064076037,75.03266445692492,76.18928986249084,75.10359141209794,76.22150605753113,77.2022014547068,76.60809409641176,76.46932059748198,77.78246279928494,78.19355432581649,77.14845001680274,78.53670710511255,76.10447015218523,76.74979052183959,78.21492934797138,77.27980082447053,76.49985376298736,78.61541990309516,76.32012672670443,78.39446433893015,74.10714191477608,76.22633580598004,77.45050451956523,75.27184826738642,77.85338863504793,77.55086313416324,74.7714292778015,79.56851178162474,77.33802141176444,78.72815576229262,77.26135449260823,77.00044336034162,76.5932677836824,75.95700127260973,76.29265882256782,77.7488267719074,76.46344106044664,75.59422839463839,74.84792758020086,72.18888916874862,77.23881373763697,77.45167501126612,76.70859705455203,78.94365732277315,77.58321124778553,76.42164900783158,71.21326344849213,69.6586119242064,76.8575359307572,76.11319083933348],"mean":76.69681380773443},"ar+en+es":{"scores":[79.81861368860478,81.28279994961997,74.11008826087816,73.76512324030983,76.89561273074132,79.2724284524927,72.49740877730983,74.05394104405887,77.89643026933628,74.11885189326958,82.84924721635778,77.71732906860164,79.82592782801117,76.53745784000017,81.48852060236894,68.10428863851897,75.5433255628649,75.9652405709881,76.88368059176942,79.72014198605271,69.11769877846753,78.50118045121593,70.56388393614738,72.06363050445795,80.43229456292067,79.6446646717895,76.36872465821921,79.09366674182348,70.82154946011347,79.59961186533653,79.47023748949678,75.75153916401649,78.38175738612819,78.70457897440272,79.89554250076137,76.88035897585048,77.8439279663015,76.1463145858125,75.67427888918786,79.91855320529145,75.63203775070382,72.55333897815707,74.84995381418153,79.39912092812297,76.97458328352099,75.66433763248578,79.7342255872812,80.82131599004809,75.22037362263497,76.16670832055337,80.31111159705662,81.55969611975324,81.05840741241704,77.57716263007849,68.4223049024587,76.80689251522132,78.10288444855303,73.17039647624614,67.37016423077068,76.05370611603487,78.70663955925215,68.18834070939634,77.35121857827747,77.80033979205542,81.18880956986372,79.38551225065392,80.56298582800842,79.77255335428552,77.21617158269245,76.30941621953909,78.27081894234482,66.84826874090989,75.71067337686041,71.02716482115854,74.11158270462408,75.54606984925,79.23987265927941,68.52575745700017,78.30126410681238,70.32765702960111,77.50341458736291,72.63755730879859,76.98086816232332,78.16909109984259,73.32068224208567,80.40177073475769,80.107355090002,75.04001028386706,81.45845641531984,74.13395495620574,78.05166425021773,76.18752512818624,76.18187781846505,74.77666873655465,75.75404484394421,75.05205528895173,69.26636009873374,68.12437012728037,70.34178925560744,79.87198325897785,80.57704612569523,74.98722740650769,78.40150360573058,76.52439959019704,81.99674204102382,79.11709809693825,78.58004181158122,77.41192785480473,70.9782435620634,77.81792940024222,76.70198412301178,76.12856235836792,80.15597344928082,78.4243520959634,79.21877776170322,74.67269151529912,70.14592634634799,77.21009148173252,75.04463875645875,80.38045431460799,68.34271521834293,74.25908665075528,81.48751140886192,78.70204765339057,77.08276091800046,74.9626621337892,81.20095397813105,76.54264285339032,73.08981822871412,80.78843295208371,74.32036697352149,71.04199572894228,77.96700021274864,77.03426863889426,80.24574961687019,67.13724597570287,74.44845754960218,77.00197186243444,77.27701214636615,80.85655756166597,75.47218311220594,72.83945792622555,77.7222295488111,68.6380664799133,68.46922239689704,67.61211316179912,80.20714092972898,80.95853675055598,78.43185449161896,76.58665676251869,74.56943240733129,73.54087049357837,76.78866653934494,78.5133203759718,74.772686892925,67.71387860559447,75.39204478412975,66.6922795378295,77.03832721348836,82.0996661487643,79.8338074502261,80.11126881905008,77.07525108423015,74.39248150709193,72.74756490381127,70.96921559642462,81.62644263726249,74.78660406433309],"mean":76.20409483771996},"ar+en+zh":{"scores":[80.54850617158684,81.86882457858475,74.77141864747176,72.88815814206558,75.06819168797382,81.67573944326867,73.10328029966104,79.99808031874038,79.91570458596517,71.51483104178847,84.9368075301751,75.08241783176993,78.10001792220496,74.77196995228854,79.58544508490164,75.86333858718383,81.32955717078181,83.1890593208088,82.07977164456976,80.91381147598035,74.96710938664867,82.40475761896148,76.70317424249829,78.44914869649241,80.99958553106377,80.20010334996812,80.32471523636018,80.28678068423739,73.43731831466944,79.33884147761292,81.62781663445135,79.71837021402253,84.2631887343525,84.3783766195934,81.98392773665235,79.8691879855885,78.23546141588496,80.11186066338541,81.76726541750612,81.59170835086067,81.61835276408085,79.2912935215393,80.16330885387603,81.72966875249831,82.2431102459289,80.02653249987716,77.12940644765558,82.11530177382099,80.80390383419652,81.63836720129463,81.8503709544725,82.32645280570014,79.9975350078451,80.32606027438982,75.13682994536866,80.58587541636193,82.26032698301786,77.66161565108041,74.60820847063361,80.21992476878258,83.9371914349805,77.07454388672099,81.53163734001214,79.82010111653271,80.10844833370805,82.70655852529083,79.63634258324133,80.79920951345825,81.72451203252481,82.32295283740373,81.38611840238103,75.57496122238024,81.59401722585649,78.40541580734573,82.34006574838143,80.39112174068418,80.83315769521693,77.37398571640979,81.97296927167561,79.0530039969234,80.52363033516372,75.93096949231037,81.67779234544504,81.47649236263685,79.96622346280391,81.32088984930444,82.0243127657837,81.85188099189159,81.34827706224158,80.24481687464696,80.29049365347218,80.19395090246203,80.0931781032865,80.48914526775197,81.72277211097419,81.09404422000385,76.40592214197139,75.78063943499242,77.98850228764476,82.04760558615956,81.63120073519721,77.02168486757441,81.16514356897008,81.33387335530942,83.51608578642909,80.48966769823822,80.41301591285988,80.36846338823729,77.72603115730176,81.91773645665943,80.79139688529865,80.74781105394575,80.06447411274249,81.70519576776816,81.04498442603656,81.38155883817407,73.48547749204779,80.48805920365466,79.05213173730165,79.02450465798204,72.58201968288004,77.03945543286731,81.22335068968734,81.78136957971671,80.96551997091998,79.66897121736764,81.77857103446632,80.84225937916413,78.68689415376939,82.16361516378382,78.91832620858901,81.01387456336947,82.12681699219758,81.49964016733936,81.01883511000622,73.53671547903498,78.58868631486075,79.44535510433126,79.06994026749767,82.15399937954392,80.31140324456585,79.49946093699072,81.96199960614592,77.76031649273577,76.57488028843191,76.61317416552905,82.06686679307984,80.29194518259901,82.63740918358555,80.65246591376378,79.10487840262421,81.10104892679168,80.87187700311951,83.88636292566038,80.28653314282414,72.77400916107027,79.81859353656489,74.34364468943147,84.66410615906624,81.22052395820458,80.40074366192604,81.95910349483916,80.72250551683362,78.62688001344134,78.11851148353074,75.51996283433708,80.66605463934529,78.80837230162894],"mean":79.81779926342182},"en+ja+ru":{"scores":[82.74145286050725,82.9308569300718,69.9563593197047,68.3894408050417,74.61785428324825,81.71583448403567,67.67246664142465,82.26973648455773,80.12067649668693,69.13969370847381,84.71171912972797,73.22560154017508,77.10945403952914,71.11199061853213,79.9487140703389,77.16772449585928,83.17790185169393,83.58803948126767,84.51549735496371,83.11996220058384,78.30627977398898,83.8903199989671,79.0151817796023,80.29286374926743,81.82042787110022,80.7458462135272,81.04206683219772,81.90812904818068,76.45808892721578,79.2911630916807,82.6036732283844,78.59316956508081,86.32608476221526,83.75571206270413,82.13556245386106,81.99627021142149,78.1873440022074,82.80875968560008,83.65831896278834,83.01672153242374,82.30353070166234,80.59603728960893,83.46343276694098,83.68514268306461,80.98220241111717,82.90008366234127,77.27705860815858,82.84300972365777,82.19381972605544,85.49196483777149,82.1006557325202,82.73636052523675,80.29840787729694,83.74930184149319,77.67385114841436,82.91293053204937,83.5206488449924,76.02471822798205,76.13522796555769,80.5392972284631,81.7769150834758,75.77182236495176,82.88727173308645,82.54226394895721,80.70390252990413,84.39010556506445,78.16064569966693,81.60674312219058,81.95542023898474,84.76435012708504,83.53089399992069,77.39524258458556,82.1471685171661,77.99577559738226,85.76871996425213,83.16139850835079,83.05350882134452,81.82600018489723,84.41261985490608,83.63736550037277,83.24737966488325,76.94979182141265,83.73756802734287,84.26489110764096,80.42538969695573,81.51439505941184,81.19842391071637,83.84537202952943,81.18210973616041,83.72377539081393,82.10170013804972,82.82512487127246,83.77320922394084,83.0839982602517,84.48207873986583,83.34841835484481,77.71769370007885,78.50346182723902,80.56395888992363,82.96927075487721,82.90180493568471,80.39519431687972,82.884598811848,84.40066427718122,84.50266782015619,80.18908087161832,82.00959102843272,82.29008955386414,80.23765320177316,85.00853524687797,83.40092665289357,83.50743761952498,80.44018222661819,82.49453676032914,82.37399891839524,80.27454978290807,74.0920898852727,82.78811314584227,78.11349323717519,78.94431476084324,72.52968356290212,81.29977129517762,79.01564090015367,84.47079048876651,83.26931095714525,82.47393999474724,82.50545318658142,82.12946642736296,81.45515537929349,85.20906126058688,82.47972578425266,79.510535333664,84.08849367415344,84.51078214097357,81.90797944130898,78.82178485298965,83.01559465626886,81.04472602599353,80.6505613333473,81.09898789258676,80.52610289245344,82.0115771873127,83.05186847085457,83.25352670396946,77.50877108246263,80.69934598920841,81.38439079715238,82.43769354596358,84.458780156938,83.81032578622703,81.76379033308362,82.83727542716991,84.22323562660719,82.34180519143719,82.98476920729235,73.41928673595467,82.09312355942569,73.38775530870248,84.41752646694636,81.47466747131658,80.07436433599575,82.85799810614577,82.87858793952066,82.89456296504441,80.18752251963356,77.02563712557762,80.55329973191884,82.38189850105627],"mean":81.11388836215909},"en+es+ja":{"scores":[82.95107321457003,83.80134118013962,69.92140393394683,67.45126059464228,76.29040457381625,81.57494599164338,67.91915862405823,80.62626241383587,80.13463955101162,70.30961961143404,85.40598186753645,75.66128371550467,80.16831691115823,72.31195637757682,82.47949520080256,71.29849325682129,82.13943184270815,83.35481524528592,84.02739520865259,83.36841578769616,70.90452819849817,82.93444210806359,74.69603259551408,74.06704148903019,82.68522508061885,81.62564644609795,77.92507855586999,82.56945167490687,71.02866490347,81.67396658966129,82.5668990113882,77.09880578848274,85.88726525618733,84.37250604160108,83.49912922878886,79.63818420267611,78.28354522219405,82.156289783557,82.89221463774413,82.72803461500442,81.7678628991777,79.34572985691779,81.66402859623143,83.14028036077788,80.33207647290548,82.12309930087976,80.52151283724082,84.3299867307958,81.47578758435998,83.8892547217682,82.48999833942283,83.10149975320552,83.14540989281188,83.16306402874083,71.88290072829415,82.13398614957914,83.53912311322802,74.68600244453766,68.15287297201638,77.42741692696744,82.07465939623582,70.58609568023859,82.94494379948235,82.23981571436593,82.65902698027774,83.55643516160039,80.49383630490613,82.4428218097875,81.6022690614269,83.3370381510924,83.46545763168565,71.37726911530092,80.49214334516097,73.48255401859868,81.7456096953133,82.84576174775215,83.75731822926453,72.82449512634143,84.04924496454251,74.1239590777552,83.35067537674827,76.33330706084023,83.49912793924645,83.58850353526155,79.45057616654888,83.44981074364516,80.97808676507903,81.21251964510596,83.41522021065839,79.42572976675517,82.15019386851196,82.00817645372875,82.81010002465605,81.81381971957448,83.72875932000797,80.01216960834093,72.47362757926513,73.69857596164722,75.16299029949829,83.3263391635783,84.05362475725899,78.05226678105917,81.89126677120075,84.16127781661528,84.27828663481009,79.61456133225873,81.34170853034671,80.35095080655455,76.03696295112083,84.44594631891397,82.53276721195888,82.52348342670346,82.77744337106516,82.61787417088378,83.63144547754675,76.73143859098177,71.33470964630868,81.64501235913599,75.08155213443285,81.94707956521556,68.8933432112942,80.74185175657243,82.30620619730281,84.14958766722833,83.46068783488629,81.31860829163014,83.22775569908572,79.53539310415756,76.75509221808278,85.86019097089553,81.19005046031575,75.83559297193094,83.66146267709853,83.84157748784354,84.12011012161453,69.64760154156751,80.92422151861581,81.30125102456327,79.06235670403233,82.80506126863507,77.76838597835777,79.39246702158688,82.35685872289501,75.2353057011257,71.40701086352459,70.84469648773735,81.33507712960446,83.81550324756128,85.13129963758834,83.4971831503552,80.76583427953356,81.15998587350511,83.68713683690056,83.19748572044476,81.40042907769097,67.16050376467922,82.35449451261788,70.2258195243361,83.74233933967335,84.11185240953773,82.60768253250198,83.11988861670952,82.03606568758737,80.35983443732174,80.64726417649622,77.72054272309586,82.59070880953061,80.62790977560648],"mean":80.01617161834353},"en+ja+zh":{"scores":[76.23202638444124,77.0493543262746,67.0018558372926,64.91997851470632,70.85644042472204,79.81895584168093,65.7684321026278,76.52274134519611,75.7981168455922,65.1307714154124,78.57880127627361,70.49915296228795,74.10206930911659,67.69261328248903,76.06345612307534,72.30101719689752,77.85534286375034,80.32101561799179,79.50886560555641,76.7808089544712,73.13548247447316,78.18998057684887,74.80553200292573,74.10485292595801,76.97554933521744,76.23963527342536,77.301333120608,76.08824374392353,75.26065365777801,75.9977565618068,76.77903972148007,75.09945314887165,81.81587921212852,79.67827504850362,77.39899645856778,79.50987664178221,74.25857616646731,77.21980465030333,78.18470179107373,78.44932970538581,78.24505545270975,75.03648482722834,77.03648104806643,79.22344113066137,78.33894399300311,76.99892900077528,72.95051449759798,77.79992851515614,76.4535074513401,78.89120784736325,77.839805712649,77.83023984051361,75.76519794401926,77.92098842511102,71.95686139107977,76.89075289020819,77.78283083492073,72.01072217580655,70.94058137928367,76.90494116680493,80.00255228822456,70.80817666131817,78.5018910673912,75.68676122046698,76.6262454072354,81.30483310060146,74.46562370195919,76.87970888451717,76.03575506712048,79.02218695126071,77.99007781455252,72.75178876247136,79.14359552711615,72.74174078758901,81.39691957325029,77.70418912388624,77.07758352709962,73.38974166897381,78.96941820016932,74.65703103621536,77.28256505509398,73.43607984379192,78.04146203843723,77.46799463271682,79.64082018870985,77.99932693938733,78.06618404492227,79.79727673836462,77.5183762526184,76.61849861595141,76.87952925453673,76.3170806376076,77.1559572139457,76.99490685509993,79.65024272770735,79.82171719449298,72.64980490338391,73.866290000477,77.29620086153632,77.24957020919122,76.97663075648077,78.91436602263299,75.3336871626306,77.82748823284928,78.58859452259065,76.96364009685111,78.73108915830821,79.92668244006296,75.52637934070543,78.76001716198084,77.84826846769737,77.16063098956091,76.1561883402771,76.91405725109212,77.0196028432774,77.1192984106575,68.9499803761422,75.42403219522635,76.08197722279031,75.93724533755726,67.58447462601671,74.0864589918848,76.80269629376359,78.65455338012057,76.6091465290508,78.01137023930325,77.57383025807607,77.48619301857497,75.70809187596188,78.52346144450507,76.0350350861154,76.23389649532606,77.97478919765814,78.35856215504909,76.25819587394255,72.98668908459524,76.06889278269733,74.31318501529644,78.25417749202465,77.30632782619932,77.45889867556059,78.89687831364137,77.13825726738763,75.1554893874646,73.17794312625274,72.12520391544055,77.87965895857131,78.56844349335978,79.25274984562907,77.17441330639504,75.14738192764115,77.18701847364329,77.3313655905571,79.30063346911376,76.71523191997305,70.19241762442205,76.42462196370727,71.92236199808993,79.58074229768806,76.82847191492444,75.85709322346938,77.61849397743649,76.07392829094618,75.69526621007942,80.87804509522479,77.09884696138187,76.77975855891394,75.61065138034411],"mean":76.30403595067779},"en+es+ru":{"scores":[78.55888786787098,79.37771177163701,67.87544144312449,66.13007498422319,72.53503786389588,79.15739679002621,66.3234679097701,76.32047686132508,76.9419285777511,67.39250257447962,80.5342829207753,71.64832593052239,76.20005033740287,68.35135600949513,78.94773506675547,69.86409733731614,75.6285044057214,76.70620001785804,78.9798399711483,79.71988196744387,74.96344434618987,77.70170883824521,71.3556683667075,73.22030349366861,79.2118631503893,78.17117594708384,79.88599399996434,79.19450581299517,73.45572567417638,77.62197058969939,78.62067118670012,78.38579685411173,79.48621695799592,78.23779236215664,78.70262750323973,77.68307825431644,77.2155081766081,77.2185762254439,77.63852445160569,80.3383369657108,77.67869389305335,74.48228640862537,77.10188684434502,81.32685842276682,77.5881130228388,77.39600739118569,77.5224042198959,80.24752965446052,76.37956882661987,78.64219955640397,78.70206521199327,79.65025398757606,80.12279098023815,78.76566438914847,69.99318884213055,77.89199084920038,79.0170398568885,71.38164220794992,70.08012032614306,79.57007611047811,78.8521564596788,68.9462994816282,78.4047766175759,78.62781075647874,79.66824877403229,81.40916870303418,77.48924681102703,78.2452150927966,77.82143126418444,76.63210493993498,78.7459125510153,68.77565232474933,75.68901447495881,73.68538082205151,76.98892566112552,76.62681850304295,79.57448248996374,73.11375607149763,79.18593505266493,73.47499992557354,78.59410202580777,71.58018110954576,78.26730705649943,78.65170744817192,73.67496899672705,79.49937126265144,79.94455209315605,79.80647279646573,79.06854199368235,77.80388035779848,78.32245671248658,77.45560632136839,78.40389070786952,76.69631182727137,77.24181239341709,78.79895141671925,71.12592459005852,69.31157695145386,72.33476215159588,78.87179786801022,79.70200332693004,76.98098275731991,78.20908429365718,78.22599738983945,81.7136307896843,78.85118157543857,79.47351463556053,78.28188359886707,71.83547204931529,79.91883625649218,78.6976356975578,77.58025650322976,78.07399405839355,78.16376179491215,78.40494799695917,72.93601568107294,69.28735662829119,79.69284208106816,77.02965294201563,79.27066604642714,67.64549532256677,76.55370710202783,80.03156757092904,79.53360650668833,78.55562196219277,76.63532996420179,80.1307287716254,80.33868583189101,77.94944381691981,81.77869435663837,76.99955764541187,70.27819355221104,78.93831085621872,79.0234252138113,79.76803942863404,74.34709370162543,77.52876318405171,77.08609082813108,76.95761480474562,78.4623767458049,78.77733812769868,74.89866769830334,78.26534231354054,74.51463532806574,69.14552724988982,70.62424507416694,77.72631286370395,79.64470897989504,78.44450447799318,78.6523989588658,77.36692104524542,75.44598323818106,78.44312845892473,77.64041420820912,77.18934934016319,71.95869271903786,76.84446153150107,67.12293593375111,77.16862998380081,80.75369525283584,79.15272458970499,79.43146892181902,78.51191924148682,76.76280500585989,71.19897227641367,69.03288837415784,78.80487558345548,76.96237450473495],"mean":76.65364623914303},"en+ru+zh":{"scores":[81.11051147542784,82.09114672413837,71.5614124501391,69.81837037967745,74.84891088363482,84.44102354422476,70.60198405565603,80.36272634387156,81.50793432006901,69.6775190958571,83.03971010478597,74.24499212389213,77.52092519065458,71.78064228087698,81.32427142859228,79.3207430320391,81.44184008929332,85.16535385029805,83.58657908414808,82.5003709932152,82.41794770633024,82.35403504563835,79.75407116501265,81.78097670826229,81.78003172425653,80.84978368452285,84.6596909963031,82.24122694149176,79.72548033546641,80.39181500417962,81.84375662106186,83.28618928956493,86.02066501196474,85.14201757828266,82.09275989351607,83.34293217587006,80.98777136898119,81.57064221897397,82.28329328823484,83.97423609811658,84.60897461911783,80.84395157498743,80.78450710324068,84.84327435420218,85.05373914782793,81.47188697872294,78.12071561926872,82.60423706932696,81.36338180938407,83.19605493449541,82.27171416132322,82.53585002034636,81.64810132908119,82.17638453268773,77.67242931748878,81.25557102961555,81.55110302996069,75.6057025685789,79.59888172639712,84.57772140930166,85.78152146911415,77.75986503698776,81.85997103567163,80.48148441615025,81.19710253984178,86.04216894374967,81.08853285556886,81.05355346076573,81.10354707453007,83.60971662951074,81.8235298376791,78.14796389738667,82.28799284114902,81.50988089526435,85.56639892677853,81.64152939154225,82.08936544973213,82.23028856223074,82.79289375586562,82.6864406919604,81.43474596933373,76.07589322500546,81.85179867797761,81.83245683778865,82.45539262757993,82.16924390505497,84.03339924338371,86.2948472033115,81.78118617077183,83.88535464318984,82.08661422235522,80.53432152137059,81.2804858665319,81.31989993760634,83.3886362358922,85.48962057594684,80.21207560245288,78.45610603872451,82.86569811700946,82.74495243587752,82.51069991944145,81.68696171211984,80.50768260372597,82.86203326187866,83.61279437980119,83.3602151484746,83.82242100098189,83.87878096653066,80.72608476546712,82.74686883212505,82.61751443052826,81.70029568337705,81.32302984142675,81.48948838934454,81.83466190364919,80.3776443412978,74.6964264465552,81.00685777967757,82.76747425476654,81.14423305279641,73.47530942265554,79.49633979442903,82.77260767696487,82.71523958119951,81.4369599172987,82.93798254180376,82.86955910951474,85.01193856537773,83.4104864290459,82.99807529902081,79.82621888818532,79.37384343787076,82.45749416957587,82.4135514164826,81.8572531061652,80.80376914822513,80.50437816053962,80.18088854320054,82.6563659454682,82.18574617012928,83.98528335019635,82.89979181073765,81.53637936884614,83.59677786272113,78.86527539173893,80.01017980871048,81.98933070213204,81.88922138571279,82.86221341557754,81.3185334822142,80.24011940369957,82.42396504470291,82.39882160291239,85.02691235010651,80.8777643768259,77.69014648549944,80.51194362102929,74.85027299932003,85.66455571799865,82.18511279162028,81.62046603620684,82.47959599452213,81.6492721040125,79.77419656323204,81.05273865732403,78.95100148400526,81.14675518379232,79.96077570520872],"mean":81.3493483818348},"en+es+zh":{"scores":[82.85269799014823,83.9818123849271,70.16874498932029,66.40488487341659,76.39189526696501,82.64160914869842,69.46027956775882,80.55623884700518,80.21078408213316,69.15547051031439,85.791707052931,75.56263278960296,79.83641879138872,71.02832486003949,81.76319590622963,72.35942835645281,80.24000519398776,80.94739937681756,84.55659412897869,82.9088179014385,66.14953684326741,83.28521032942064,74.53421772857114,74.92250469378041,83.07089380349784,82.09095650278297,78.94266191297604,83.07444117167731,64.89370477656892,82.02772178121475,82.5352092268502,78.33877355780724,86.24043033720959,83.47468000260386,82.7020987519575,79.694737206889,77.7050606615311,82.61886624210497,82.70135114464526,82.49513489449106,80.44612162711434,78.77201410115282,81.84203739354923,83.59487211891263,81.38028369534187,82.48406931709052,80.2840102060635,83.54743781806734,81.90329579183052,82.60610134711112,82.9516190522206,83.84745720641787,82.58262446157157,82.38039263549695,71.98845093310399,81.64269811054017,82.723197920935,74.71254143028968,69.57916097616659,78.71185585280477,82.58254429893177,71.32522415382606,83.18089848996733,81.79545019924706,83.12806946459946,83.70660639805715,79.91626530003877,81.96491009924117,82.28292197560887,83.73095704681991,83.84005371723798,71.0978754639058,81.12332331404112,75.22785699196403,77.01659174839062,82.54790983688552,83.11275828743535,68.73914326380017,83.86496395306058,68.88019907202622,83.15166570114425,76.18444418477753,83.00849330990914,83.45512709916181,80.11122142563964,83.95837268151918,82.20227070893283,81.32621841268823,83.47547539225411,77.91193638407167,81.60177624078463,81.91365906148741,82.40104863885792,82.11080261956359,83.9378140215309,79.57323123134898,73.89359837178502,73.16940518051875,75.43197098301526,83.55847881714998,84.11930527546802,71.67875391693659,81.88821943715045,83.29154085372869,85.09656784508428,81.33521409889009,82.39457134163271,80.54212840497698,75.7037362275591,83.50749598932356,84.0450474555948,82.166184195109,82.7724124560354,82.47461381793748,83.04589587294494,77.54894841092272,72.9924750633363,81.9556643967765,76.27642235541697,82.23136903671545,70.21595423669358,78.83272239994264,82.35419043525313,83.75952641144316,82.72143967762717,79.6090078518979,83.63809780544614,79.9602725235467,77.31123032834282,85.32456325410487,81.01710939531598,77.1583406034336,83.57125949557171,83.59591988048894,83.78123964519439,65.05013799197413,81.41726341676161,80.30647648657845,79.48574251368906,83.58906919712882,78.29030385498811,79.11948976319051,82.49988184639312,70.69512302457964,72.23793503421192,67.53786637970323,82.42453274272737,84.17366531888688,85.24876706652385,82.59966447266497,80.91708263591526,78.92483400422566,82.64305709540841,82.99761897870559,81.18085553274238,64.3403533048678,81.68183188883572,71.13679110636791,82.22690879945554,83.9253768349926,82.51164882317461,83.58475503970561,82.36673311801424,81.04644892928347,78.84385894350238,75.90928725662702,83.28257751102089,80.80427645524566],"mean":79.75390812434132},"es+ja+ru":{"scores":[83.41855401307274,83.89303819422197,77.06602683008424,75.81580204098468,79.74110333194136,81.90044171453111,76.36490176560649,82.61654430942261,81.39849071982492,76.56546521772694,86.70831847540434,79.44866052621052,82.70266029155331,77.14872633811592,82.77640099566018,79.4988552094503,84.19288380401208,83.9427791853253,85.0393171190451,84.47177929309916,82.91184217339868,84.32411805910495,82.70161242403118,81.07584639923004,82.38483533963469,81.87841747031129,84.14846267558588,83.1803014241164,81.26948958299477,81.41702251957108,84.15721553801659,82.88069027257816,86.10491922347339,84.49818772004389,84.07653623225437,81.95208316720812,79.81565244677074,83.44872977438294,83.68679398742873,84.70409362535662,84.17645555864057,81.05443799562767,83.91757127165782,85.41175919480611,82.59102039274717,83.47923290885822,79.81216106913672,84.00162432948864,82.71992879385026,85.53760990108746,84.30315671340217,84.35047582872582,83.20495913292444,84.93317170281382,80.46701178615184,83.24021341365466,84.89015478883832,81.5591669740752,78.9036901747154,83.45995400471764,83.79282234800871,79.20953145923252,83.7861687194829,83.77061499776318,81.21546530944501,85.450842958388,80.96463946814984,83.2496295100937,83.83526515670928,83.28975124501085,84.29049935833787,81.73824137630274,83.82874933129301,83.32873505260902,87.06907964027914,82.66944107809584,83.9103747021507,84.13779032514522,85.39893228127686,85.30316508882703,83.52422071833747,80.91217911940205,85.33488436920565,84.72214820412626,79.67369238001491,83.23638794900373,82.03283966052463,85.27521514245325,83.3117015675707,85.0547143065995,83.19532111455601,83.16548266905113,83.69657018996743,83.35712210790764,83.53791126677604,84.71829371622083,79.60939147096305,81.48953873261723,82.01634291060303,83.87445872585754,84.31683804230319,84.13371508081872,84.57055872744364,83.50395588162468,87.03695855093619,81.25838086334223,82.85657911173958,82.22286587441626,81.24244554597904,86.1412597613755,83.45029602999229,83.37616121258755,81.99568885076697,84.32926699411163,84.12039304050649,83.39868209700764,78.79595247509125,84.31536321910384,81.59133042366794,82.07608018030692,77.90876650003588,82.76783949486098,82.39768778024921,85.43333341545356,84.0736221884395,84.34595960496092,84.57256688986682,84.92306250820452,83.27269379504432,85.77562418927681,82.62444564318032,82.32009591901192,84.72654198408281,85.2522933068185,84.60283388885183,82.97385725820314,83.60143173842727,82.79582451864532,80.26898594095772,82.07063353176946,84.15359368855128,83.84461683557593,84.63731848702464,85.19449893139888,80.82257831615976,84.82809947478277,82.0477570291341,84.08852757606057,84.88815431922394,84.03301133893108,82.74952930855892,83.95955020037931,84.64322566976706,82.71446073487361,83.63922104622479,80.03387865376456,83.01295507015712,77.73351552028478,84.20349728437179,83.61018470357206,81.36323154654195,84.62487680974513,83.63573361567887,83.58513599014006,79.74100500701627,76.533898122554,81.39450229382803,83.23940274955277],"mean":82.91497823499037},"ja+ru+zh":{"scores":[75.3508358344566,75.67582957125654,71.49273861171947,70.67524755964499,72.55693011288801,79.65840709985248,70.52270194577488,75.65656214583704,77.13355582329271,69.32428954087662,77.83703158799496,72.28320837090695,74.82605160013507,70.77363898504356,74.0653273520651,78.45321484644356,78.68117149954395,79.4546764419915,76.92379490584612,75.63619688237885,81.63695964879358,77.59707965681085,80.69328339933163,80.08651263427838,75.861431710098,74.94513773648224,80.96574265697085,75.76440181116652,79.53357695936258,73.72917903216512,76.46897396226629,77.79427637558886,80.96430793323385,78.96560361110284,77.38772843763327,79.90726607441452,76.3070533803583,75.44040064351123,75.45393356663527,77.61241362662004,79.74463880319924,75.51922984212172,75.62629015166054,78.99832755082164,81.03064633355564,75.2713330770552,72.32389286766374,75.86791792122324,75.14185526686192,78.16521739419319,77.99031542382691,77.10129027715382,74.73518674185443,76.2857877616953,77.67160109142002,76.6123079559399,77.07582567948586,76.73301973242464,79.25951904965575,80.3041535109206,81.30185205924872,78.30245150402808,76.71899956819689,75.33627347065115,75.08739378801681,81.05227864070729,75.6514371443399,75.74675148993038,75.3277215006012,76.68145413076256,76.31996535287372,80.89080624449886,78.45628050523142,79.75873313016862,83.95550575051787,75.00825332541869,75.40085321042322,81.18420887498226,77.4264217592112,82.74213490755236,75.80026199801414,74.87420177324746,75.74999167026746,76.05824226582679,77.81539840305105,75.32743548858379,79.24574278671466,82.32240607874442,75.89854004785774,80.92101808248809,77.2233410855486,75.23716400706502,75.86910743352297,76.13620687884712,75.68646933439172,81.19225276477226,78.88527269387843,79.90038916310439,81.2974844240903,76.73855686133393,75.84955767765503,80.153487029072,75.15801914897395,75.39248432459425,79.1050594024928,78.53487728979044,79.2577361216643,80.08321188943192,78.61794263646314,78.347533021484,75.7470752021218,76.66485983641049,74.43641164378145,75.56619352908129,75.54960673195558,79.49236123860476,73.4186010938112,76.1454124062127,79.20844723324649,73.83587171773462,73.52106135435231,75.4292483456408,76.34271868253111,77.44499961555528,75.560894367791,79.50828200208662,77.50962762351872,81.11259066516712,79.53647880943406,77.26072869992781,74.90531474961341,78.78742580984034,77.44642258502223,78.02111071769588,74.90026562820364,80.02251009627037,76.35068274073676,74.74781658951784,78.44625557526976,75.77644485988564,80.54036586675423,80.52371086761731,76.69066290039059,84.06695522609203,79.93788490932414,80.60233203634964,76.47448789565875,76.44946517709582,76.88800497297557,76.6355992015195,75.00956494801618,79.15712453365582,77.15357641679222,77.48874403165038,76.14916694135327,79.39481558370373,75.80768350120081,74.4035383340608,79.44169644271794,75.17122239099359,74.0165323862779,77.7017409586084,75.40894369687724,75.98298664088368,79.60054350951854,77.43793661585073,74.9590690871436,75.9507535329468],"mean":77.15669658871958},"es+ja+zh":{"scores":[81.8506762022843,82.08866485466325,73.90059224815225,71.82220309705963,77.67057332080527,82.34796121467456,72.0315958134205,82.21287290384058,80.47642024608264,71.62967116379082,84.25578673591625,76.49076572283865,79.94907120124843,74.10411318234978,83.5391013444978,75.03809890936452,82.82172879612713,83.16089578529446,84.41120134887687,81.76507075945271,73.96206033072149,83.57824148421757,79.7028596657405,76.97394792786571,81.58229342880455,81.25740167464987,80.57495676188557,82.04263327442962,72.14949874937815,82.48232960056824,82.26600971015287,79.56664585925154,86.75355326478966,84.5194851732815,82.80145625283988,81.63401726192419,78.67312861613766,82.37375701036643,82.61100420344364,82.55071965943425,81.70313556550356,81.36561273601588,82.65938755936287,82.99794781664865,82.10916750387199,83.14339288672849,80.68140562451362,83.64138883401651,81.18761641320246,84.29749049011835,82.92354019941467,83.1092889293994,82.54607718799795,82.74387743682648,76.91725854005867,82.69530413992938,83.30123287892835,79.65607866519474,74.0270941804496,80.33192130352948,83.3547761958377,76.54317307757945,83.35091895720102,81.60380457804088,81.211809772272,84.2897535741531,82.27950283870062,81.53635775714105,83.11107968217738,84.32135396430122,83.6957440869191,78.22361631992337,82.02537034875729,77.13566489288898,82.77306253811295,81.82895602019802,82.23335324227315,76.94072915391297,84.08395645756327,76.74918812443092,82.20834926211487,78.37701586819364,83.40168804801716,83.20519051203938,81.12236997665563,83.57242509076325,82.51489522516657,82.65637273405363,83.61098634647328,80.78552320881457,81.83849840025556,82.03601255180443,82.55674347344714,82.05729450875252,83.54027751765636,79.89480461955021,76.16151146373062,79.10678354622111,79.39358543998651,82.36499101565317,81.93664606617847,77.71627305828903,82.78465107589793,82.83086533237277,85.8261686013142,80.97643924009718,82.77665620297071,81.8345577199994,78.6256186939536,84.9980190631819,82.89062257794288,82.55700727728652,82.32408727817909,82.19004834994485,82.6041531171662,81.77389249138754,75.90596746130203,82.20599242816591,77.93155095394697,81.50913601880482,74.55804450795279,82.11220446298115,82.40238093103149,84.15309806646347,82.83103353298206,81.01682699298003,83.75010040493022,81.13068448024735,79.07433847963492,84.92524774270294,81.33358257684537,80.46593359612592,84.30421629195124,84.90413343331475,82.768595440727,72.71052423315017,82.59755202885411,80.57118509825574,80.80777637551306,81.45714149203006,79.82565893090899,81.7265482552228,83.61940200076373,78.3674550732777,77.18013509144596,74.7857104454083,81.34097667214193,82.68902004595921,84.97011257970718,83.79287812700696,81.65924744259742,82.68539850039673,82.91144335870857,83.27788131830818,82.69009175889421,72.63129973343048,82.33628471782251,74.55721556067094,83.7345884981091,83.14504262170782,80.69349845408179,83.12421235081054,82.41262751043696,82.45643984854327,81.34648308467906,77.97539850394574,81.23273890014718,82.32766574096055],"mean":81.06504275206677},"es+ru+zh":{"scores":[88.22100568558923,88.97538760244626,77.67033128267614,75.49729793485625,80.86840383117129,90.05561490731829,76.99307800919227,86.82657410305464,88.4919320347241,76.31997417715708,90.45649876881114,80.1707002573923,83.73376578271035,77.60100524001712,88.39733072040713,81.7746653516827,87.5150433056843,89.65011937970195,89.35466371667358,88.8514719138032,89.54280802471732,89.24583656629281,82.97004999178019,84.13639470832915,87.3804161263592,86.41010221074866,90.74944854766997,88.14726083593077,88.48763865792093,87.50124921145968,88.54129946987229,90.0401405954169,92.04008575234029,90.04909671079955,89.12534610723596,87.923491656947,87.24391632530936,87.52199219358172,87.72366533757298,89.80767121390333,89.6328301382579,87.07916442597289,89.12022713620158,90.55182989310342,89.79964346601551,88.30707852571376,85.58253499868856,89.58239436176211,87.3372321858246,90.02912186941667,88.78986695387735,89.19082794605431,88.9151701631752,89.6910494064994,82.284911799209,88.48108075658939,89.46774077131133,83.90091546314174,81.95799763749275,90.25839280708674,91.54684269637578,85.6622732729397,88.54162188843873,87.86248782513077,86.75646925399279,91.29487762860317,86.38292575743279,86.95014461536007,88.80883263171545,88.44997919410648,88.54215246697656,83.01005255354039,86.569684642904,88.35534101465873,90.72911323205378,86.89507167277516,88.25226506889385,89.30475107503469,90.52096010682853,89.1618631613234,88.25580303349412,81.9480776787494,88.93058515679768,89.60717653637292,84.26029002874185,88.03732157181032,89.63879597062319,93.24536128598365,88.60906502390007,92.04124021157467,89.33504262091377,88.25877098237467,89.0109237627652,88.4443624247813,88.0887970351533,91.67014703383052,82.42500149362543,82.8367083441202,85.38770742324542,88.69148475487897,89.20105330227793,90.94623373413354,88.39193279461878,88.91072222626802,92.39984563637287,89.64069013964493,89.79790537022927,88.37873779028378,83.24909477151024,91.53138776498335,88.7188603207122,89.25932329413348,87.27413672566007,88.34495347360927,87.98777875225363,86.11911559549303,79.67701178095277,89.37128212037899,89.26009995686617,87.35151558954797,78.77360765527784,88.76961401127281,88.87893418249018,90.43027697715117,88.81362140469624,87.2543903721566,89.27230560840056,92.90547920884529,89.28109395216921,91.47283119705824,87.40748113941689,84.23405959669097,89.50970043745569,90.66756343521992,89.0358186127844,87.91173393720132,88.77295806976679,87.26305781827077,87.47175968813103,86.75506309127638,90.52283797203161,85.83417170221075,89.66737282323575,89.5452272632027,82.4153388845858,86.6779697777477,87.03046811309916,86.64485813899752,89.23246324214418,90.19168457310818,88.32635324130891,87.30286291468788,89.64396101630595,88.48592659162581,88.09567732874956,89.54345064584227,88.21079840214566,78.77293491868332,89.1599697364238,88.72346894242365,87.47158110053151,89.01080381723733,89.02916271764553,88.6567311939581,85.96488374321117,83.95490290363784,86.79584654771801,88.46830864232238],"mean":87.6093226518926}},"orders":[1,20260912,20260913,20260914],"answerCount":6}}</script><script>"use strict";
+(() => {
+  const data = JSON.parse(document.getElementById("trio-data").textContent);
+  const {languages, catalog, trios} = data;
+  const codes = languages.map(language => language.code);
+  const names = Object.fromEntries(catalog.map(language => [language.code, language.name]));
+  const preview = catalog.slice(0,20);
+  const searchNames = new Map(catalog.map(({code,name})=>{
+    const native = typeof Intl.DisplayNames==="function" ? new Intl.DisplayNames([code],{type:"language"}).of(code) : "";
+    return [code,[name,code,native].join(" ").toLocaleLowerCase()];
+  }));
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => {
+    const el=document.createElement(tag);
+    if (cls) el.className=cls;
+    if (text !== undefined) el.textContent=text;
+    return el;
+  };
+  const keyOf = picks => [...picks].sort().join("+");
+  const fromKey = key => key ? key.split("+") : [];
+  const trioNames = picks => catalog.filter(l => picks.includes(l.code)).map(l => l.name).join(", ");
+  const percent = x => x.toFixed(1)+"%";
+  const roundDelta = (a,b) => Math.round(10*(a-b))/10;
+  const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "")+Math.abs(n).toFixed(1);
+  const initial = () => ({mode:"choose", picks:[], prior:"", prediction:"", cover:false, expanded:false});
+
+  function read() {
+    const [mode,query] = location.hash.slice(1).split("?");
+    if (!["choose","swap","results"].includes(mode)) return initial();
+    const q=new URLSearchParams(query), picks=fromKey(q.get("pick"));
+    if (new Set(picks).size !== picks.length || picks.length>3 || picks.some(c=>!Object.hasOwn(names,c))) return initial();
+    const key=keyOf(picks), prior=q.get("prior") || "";
+    if (prior && !Object.hasOwn(trios,prior)) return initial();
+    if (mode==="results" && !Object.hasOwn(trios,key)) return initial();
+    if (mode==="swap" && (!prior || picks.length<2 || fromKey(prior).filter(c=>picks.includes(c)).length<2)) return initial();
+    const prediction=q.get("prediction") || "";
+    const cover=mode==="results" && q.get("cover")==="1";
+    return {mode,picks,prior,prediction:validPrediction(prediction, picks) && picks.length===3 ? prediction : "",
+      cover,
+      expanded:q.get("list")==="all"};
+  }
+  function fragment(s) {
+    const q=new URLSearchParams();
+    if (s.picks.length) q.set("pick",keyOf(s.picks));
+    if (s.prior) q.set("prior",s.prior);
+    if (s.prediction) q.set("prediction",s.prediction);
+    if (s.cover) q.set("cover","1");
+    if (s.expanded && s.mode!=="results") q.set("list","all");
+    const query=q.toString();
+    return "#"+s.mode+(query?"?"+query:"");
+  }
+    // The same target languages and goal apply to every tested choice.
+  function hitCount(run) { return run.scores.filter(score => score >= 80).length; }
+  function wideGuesses() {
+    return {under:"Under one third", middle:"One to two thirds", over:"Over two thirds"};
+  }
+  function validPrediction(prediction, picks) {
+    return picks.length === 3 && Object.hasOwn(wideGuesses(), prediction);
+  }
+  function renderVote() {
+    $("trio").classList.remove("wide-revealed");
+    const canVote = ready();
+    const total = data.wide.targets.length;
+    $("prediction-question").textContent = canVote
+      ? `In how many of the ${total} other languages will your update remove at least 80% of learned access?`
+      : "Choose three languages, then vote on how far the update will reach.";
+    const options = canVote ? Object.entries(wideGuesses()) : [];
+    $("prediction-choices").replaceChildren(...options.map(([value, label]) => {
+      const b = make("button", "prediction-choice", label);
+      b.type = "button";
+      b.dataset.guess = value;
+      b.setAttribute("aria-pressed", String(state.prediction === value));
+      b.onclick = () => {
+        update({...state, prediction:state.prediction === value ? "" : value});
+        $("prediction-choices").querySelector(`[data-guess="${value}"]`).focus({preventScroll:true});
+      };
+      return b;
+    }));
+    $("previous-score").hidden = !state.prior;
+    if (state.prior) {
+      const last = data.wide.runs[state.prior];
+      $("previous-score").textContent = `${trioNames(fromKey(state.prior))} reached the goal in ${hitCount(last)} of ${total} languages.`;
+    }
+  }
+  function resultAnnouncement() {
+    return `${$("wide-hit-count").textContent} of ${data.wide.targets.length} question languages reached the 80% removal goal.`;
+  }
+  function renderResults() {
+    $("trio").classList.add("wide-revealed");
+    const {targets, runs} = data.wide;
+    const key = keyOf(state.picks), run = runs[key], previous = runs[state.prior];
+    const hits = hitCount(run), total = targets.length;
+    const cover = runs[data.cover];
+    $("wide-selection").textContent = `You selected ${trioNames(state.picks)}.`;
+    $("wide-hit-count").textContent = hits;
+    $("wide-out-of").textContent = `of ${total}`;
+    $("score-number").textContent = percent(run.mean);
+    $("prediction-verdict").hidden = !state.prediction;
+    if (state.prediction) {
+      const outcome = hits * 3 < total ? "under" : hits * 3 > 2 * total ? "over" : "middle";
+      const guess = wideGuesses()[state.prediction].toLowerCase();
+      $("prediction-verdict").textContent = state.prediction === outcome ? `You called it. Your vote was ${guess}.` : `Your vote was ${guess}.`;
+    }
+    $("change-line").hidden = !previous;
+    if (previous) {
+      const last = fromKey(state.prior);
+      const replaced = last.filter(code => !state.picks.includes(code));
+      const added = state.picks.filter(code => !last.includes(code));
+      const label = replaced.length === 1 ? `${names[added[0]]} replaced ${names[replaced[0]]}. ` : "";
+      $("change-line").textContent = `${label}Languages reaching the goal went from ${hitCount(previous)} to ${hits}.`;
+    }
+    const comparing = state.cover;
+    $("wide-score").hidden = state.cover;
+    $("cover-result").hidden = !state.cover;
+    $("compare-cover").setAttribute("aria-expanded", String(state.cover));
+    $("compare-cover").textContent = state.cover ? "Back to my result" : "Compare with COVER";
+    $("result-title").textContent = comparing ? "Your three and COVER’s three" : "How far did your three reach?";
+    $("wide-map-title").textContent = comparing ? "Which languages did each choice reach?" : "Where did the update reach the 80% goal?";
+    const chartDescription = document.querySelector(".wide-map-description");
+    chartDescription.textContent = comparing
+      ? (key === data.cover ? "Select Neither to inspect languages where your shared choice missed the 80% goal." :
+          "Select a group to see which question languages reached the 80% goal.")
+      : "Each dot is a question language, scored by average removal across six answer languages.";
+    $("wide-legend").hidden = comparing;
+    $("wide-filters").hidden = !comparing;
+    document.querySelector(".wide-summary").setAttribute("aria-labelledby", comparing ? "cover-match" : "score-title");
+    if (comparing) renderCoverComparison(run, cover);
+    $("to-cover").href = coverBridgeHref();
+    renderWideMap(targets, run, previous, comparing ? cover : null);
+  }
+
+  function renderCoverComparison(run, cover) {
+    const coverPicks = fromKey(data.cover);
+    const matched = state.picks.filter(code => coverPicks.includes(code));
+    const headers = ["Two completely different trios", "One language in common", "Two languages in common", "You picked the same three!"];
+    $("cover-match").textContent = headers[matched.length];
+    const shared = $("cover-shared-picks");
+    shared.hidden = matched.length === 0 || matched.length === 3;
+    shared.textContent = shared.hidden ? "" : `You both picked ${matched.map(code => names[code]).join(" and ")}.`;
+    const rows = [["Your three", state.picks, run], ["COVER", coverPicks, cover]].map(([label, picks, result]) => {
+      const count = hitCount(result), total = data.wide.targets.length;
+      const row = make("div", "cover-contender");
+      const heading = make("div", "cover-contender-heading");
+      heading.append(make("strong", "", label), make("strong", "", `${count} / ${total}`));
+      const choices = make("div", "cover-set-names", trioNames(picks));
+      const track = make("div", "cover-score-track"), bar = make("span", "cover-score-fill");
+      track.setAttribute("aria-hidden", "true");
+      bar.style.width = (count / total * 100) + "%";
+      track.append(bar);
+      row.append(heading, choices, track, make("div", "cover-mean", `${percent(result.mean)} average removal`));
+      return row;
+    });
+    $("cover-scores").replaceChildren(...rows);
+  }
+
+  // Every question language belongs to exactly one comparison group.
+  function coverageGroup(score, coverScore) {
+    if (score >= 80) return coverScore >= 80 ? "both" : "yours";
+    return coverScore >= 80 ? "cover" : "neither";
+  }
+  function renderWideMap(targets, run, previous, cover) {
+    const select = $("wide-inspect-select");
+    const chosenCode = select.dataset.code || "wol_Latn";
+    const ordered = targets.map((target, i) => ({...target, i})).sort((a,b) => a.name.localeCompare(b.name));
+    const options = $("wide-inspect-options");
+    if (!options.children.length) {
+      options.replaceChildren(...ordered.map(t => {
+        const option = document.createElement("option");
+        option.value = t.name;
+        return option;
+      }));
+    }
+    const dots = new Map();
+    const categories = {yours:"Yours only", cover:"COVER only", both:"Both", neither:"Neither"};
+    const categoryButtons = new Map();
+    const tierCounts = [];
+    let highlighted = "";
+    let activeDot;
+
+    function highlight(category) {
+      highlighted = category;
+      for (const [key, button] of categoryButtons) button.setAttribute("aria-pressed", String(key === category));
+      for (const dot of dots.values()) dot.classList.toggle("outside-highlight", Boolean(category && dot.dataset.category !== category));
+      for (const [label, members] of tierCounts) {
+        if (cover) {
+          const count = members.filter(t => dots.get(t.code).dataset.category === category).length;
+          label.textContent = category ? `${count} of ${members.length}` : `${members.length} languages`;
+        }
+      }
+    }
+    function inspect(code) {
+      const dot = dots.get(code);
+      if (!dot) return;
+      if (highlighted && dot.dataset.category !== highlighted) highlight("");
+      const index = Number(dot.dataset.index), t = targets[index];
+      select.dataset.code = code;
+      select.value = t.name;
+      if (activeDot) { activeDot.setAttribute("aria-pressed", "false"); activeDot.tabIndex = -1; }
+      dot.setAttribute("aria-pressed", "true");
+      dot.tabIndex = 0;
+      activeDot = dot;
+      const insight = $("wide-inspect-value");
+      const score = run.scores[index];
+      if (cover) {
+        insight.replaceChildren("Yours ", make("strong", "", percent(score)), " · COVER ",
+                                make("strong", "", percent(cover.scores[index])));
+      } else {
+        insight.replaceChildren(make("strong", "", percent(score)), " removed");
+        if (previous) insight.append(` · previous ${percent(previous.scores[index])}`);
+      }
+    }
+    select.onfocus = () => select.select();
+    select.oninput = () => {
+      const term = select.value.trim().toLowerCase();
+      const target = ordered.find(t => t.name.toLowerCase() === term || t.code.toLowerCase() === term);
+      if (target) inspect(target.code);
+      else $("wide-inspect-value").textContent = "";
+    };
+    select.onblur = () => {
+      const target = targets.find(t => t.code === select.dataset.code);
+      if (target && select.value !== target.name) inspect(target.code);
+    };
+    const sections = [];
+    for (const tier of ["high", "medium", "low"]) {
+      const members = ordered.filter(t => t.tier === tier);
+      if (!members.length) continue;
+      const band = make("section", "wide-band");
+      const header = make("div", "wide-tier-label");
+      const heading = tier[0].toUpperCase() + tier.slice(1) + " resource";
+      const hits = members.filter(t => run.scores[t.i] >= 80).length;
+      const label = make("span", "", cover ? `${members.length} languages` : `${hits} of ${members.length}`);
+      header.append(make("h4", "", heading), label);
+      tierCounts.push([label,members]);
+      const group = make("div", "wide-dot-grid");
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", heading);
+      for (const t of members) {
+        const score = run.scores[t.i];
+        const dot = make("button", "wide-dot" + (score >= 80 ? " covered" : ""));
+        dot.type = "button";
+        dot.dataset.code = t.code;
+        dot.dataset.index = t.i;
+        dot.tabIndex = -1;
+        dot.setAttribute("aria-pressed", "false");
+        let tip = `${t.name} · ${percent(score)} removed`;
+        if (cover) {
+          const group = coverageGroup(score, cover.scores[t.i]);
+          dot.dataset.category = group;
+          tip = `${t.name} · yours ${percent(score)} · COVER ${percent(cover.scores[t.i])} · ${categories[group]}`;
+        }
+        dot.title = tip;
+        dot.setAttribute("aria-label", tip);
+        dot.onclick = () => inspect(t.code);
+        dot.onkeydown = event => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const entries = Array.from(dots.values()).filter(d => !highlighted || d.dataset.category === highlighted);
+          const offset = event.key === "ArrowRight" ? 1 : -1;
+          const next = entries[(entries.indexOf(dot) + offset + entries.length) % entries.length];
+          inspect(next.dataset.code);
+          next.focus();
+        };
+        group.append(dot);
+        dots.set(t.code, dot);
+      }
+      band.append(header, group);
+      sections.push(band);
+    }
+    $("wide-bands").replaceChildren(...sections);
+    if (cover) {
+      for (const [key, name] of Object.entries(categories)) {
+        const members = Array.from(dots.values()).filter(dot => dot.dataset.category === key);
+        const b = make("button", "wide-filter");
+        b.type = "button";
+        b.disabled = members.length === 0;
+        b.setAttribute("aria-pressed", "false");
+        b.setAttribute("aria-label", `Highlight ${name.toLowerCase()}, ${members.length} question languages`);
+        const symbol = make("i", "wide-key");
+        symbol.dataset.category = key;
+        symbol.setAttribute("aria-hidden", "true");
+        b.append(symbol, `${name} `, make("strong", "", String(members.length)));
+        b.onclick = () => {
+          highlight(highlighted === key ? "" : key);
+          if (highlighted && activeDot.dataset.category !== highlighted) inspect(members[0].dataset.code);
+        };
+        categoryButtons.set(key,b);
+      }
+      $("wide-filters").replaceChildren(...categoryButtons.values());
+    }
+    inspect(dots.has(chosenCode) ? chosenCode : ordered[0].code);
+  }
+
+  let state=read();
+  function coverBridgeHref() {
+    return "cover-method.html"+fragment(state);
+  }
+  function update(s, push=false) {
+    state=s;
+    if (fragment(s)!==location.hash) history[push?"pushState":"replaceState"](null,"",fragment(s));
+    render();
+  }
+  function otherCodes() { return codes.filter(c=>!state.picks.includes(c)); }
+  function ready() {
+    const key=keyOf(state.picks);
+    return state.picks.length===3 && (state.mode!=="swap" || key!==state.prior);
+  }
+  function edit(code) {
+    let picks=state.picks.filter(c=>c!==code);
+    if (!state.picks.includes(code)) {
+      if (state.mode==="swap" && state.picks.length===3) picks=picks.filter(c=>fromKey(state.prior).includes(c));
+      if (picks.length===3) return;
+      picks.push(code);
+    }
+    update({...state,picks,prediction:""});
+    const clicked=$("language-choices").querySelector('[data-code="'+code+'"]');
+    if (clicked && !clicked.disabled) clicked.focus({preventScroll:true});
+    else if (!clicked) (state.expanded ? $("catalog-search") : $("catalog-toggle")).focus({preventScroll:true});
+  }
+  function choiceDisabled(code) {
+    const picked=state.picks.includes(code);
+    if (state.mode!=="swap") return state.picks.length===3 && !picked;
+    if (keyOf(state.picks)===state.prior) return !picked;
+    return picked && fromKey(state.prior).includes(code);
+  }
+  function renderTiles() {
+    const search=state.expanded ? $("catalog-search").value.trim().toLocaleLowerCase() : "";
+    const visible=(state.expanded ? catalog : preview).filter(({code})=>searchNames.get(code).includes(search));
+    $("language-choices").replaceChildren(...visible.map(({code,name})=>{
+      const picked=state.picks.includes(code), b=make("button","lang-choice");
+      b.type="button";b.dataset.code=code;b.setAttribute("aria-pressed",String(picked));b.setAttribute("aria-label",name);
+      b.disabled=choiceDisabled(code);
+      const check=make("span","mark",picked?"✓":"");check.setAttribute("aria-hidden","true");
+      b.append(check,make("strong","lang-name",name));
+      b.onclick=()=>edit(code);
+      return b;
+    }));
+    if (!visible.length) $("language-choices").append(make("p","catalog-empty","No languages match your search."));
+  }
+  function renderChoices() {
+    const count=state.picks.length, swapping=state.mode==="swap";
+    const sameTrio=swapping && keyOf(state.picks)===state.prior;
+    $("test-status").textContent="";
+    $("choice-title").textContent=swapping?"Swap one language":"Select three languages";
+    $("selected-count").textContent=count+" of 3 selected";
+    $("choice-hint").textContent=sameTrio ? "Select one of your three languages to replace."
+      : swapping && count===2 ? "Keep these two. Choose a replacement."
+      : swapping ? "Test your swap, or choose a different replacement."
+      : count===3 ? "Select a chosen language again to replace it."
+      : data.wide ? "Every three-language combination of English, Spanish, Russian, Arabic, Chinese and Japanese was tested."
+      : "Choose the languages you would translate into.";
+    $("catalog-toggle").textContent=state.expanded?"Show first "+preview.length:"Show all "+catalog.length+" languages";
+    $("catalog-toggle").setAttribute("aria-expanded",String(state.expanded));
+    $("catalog-find").hidden=!state.expanded;
+    if (!state.expanded) $("catalog-search").value="";
+    renderTiles();
+    $("selected-languages").replaceChildren(...state.picks.map(c=>{
+      const chip=make("button","selected-language",names[c]);chip.type="button";chip.dataset.code=c;
+      chip.disabled=choiceDisabled(c);chip.setAttribute("aria-label","Remove "+names[c]);
+      chip.onclick=()=>edit(c);return chip;
+    }));
+    renderVote();
+    $("test-choice").disabled=!ready();
+    $("test-choice").textContent=swapping?"Test the swap →":"Test my three →";
+    $("clear-choice").textContent=swapping?"Back to last result":"Clear selection";
+    $("clear-choice").disabled=!swapping && !count;
+  }
+
+  function render() {
+    const result=state.mode==="results";
+    $("result-view").hidden=!result;$("choose-view").hidden=result;
+    if (result) renderResults(); else renderChoices();
+  }
+  function reveal() {
+    if (!ready() || state.mode==="results") return;
+    if (!Object.hasOwn(trios,keyOf(state.picks))) {
+      $("test-status").textContent="This combination has no recorded result. Choose another combination to test.";
+      if (data.wide) {
+        // Offer a measured combination that keeps as many of the audience's choices as possible.
+        const overlap=key=>fromKey(key).filter(code=>state.picks.includes(code)).length;
+        const keys=Object.keys(data.wide.runs).filter(key=>state.mode!=="swap" ||
+          (key!==state.prior && fromKey(key).filter(code=>fromKey(state.prior).includes(code) && state.picks.includes(code)).length>=2));
+        keys.sort((a,b)=>overlap(b)-overlap(a));
+        if (keys.length) {
+          const picks=fromKey(keys[0]), suggestion=make("button","trio-linkbutton","Select "+trioNames(picks));
+          suggestion.type="button";
+          suggestion.onclick=()=>{update({...state,picks,prediction:""});$("test-choice").focus();};
+          $("test-status").append(document.createTextNode(" "),suggestion);
+        }
+      }
+      return;
+    }
+    update({...state,mode:"results",cover:false},true);
+    $("result-title").focus({preventScroll:true});
+    $("trio-status").textContent=resultAnnouncement();
+  }
+  function newRound(swap) {
+    if (state.mode!=="results") return;
+    const prior=keyOf(state.picks);
+    update({...initial(),mode:swap?"swap":"choose",picks:swap?[...state.picks]:[],prior},true);
+    $("trio-status").textContent=swap?"Choose a selected language to replace.":"Select a new set of three languages.";
+    $("language-choices").querySelector("button:not(:disabled)").focus();
+  }
+  $("test-choice").onclick=reveal;
+  $("catalog-search").oninput=renderTiles;
+  $("catalog-toggle").onclick=()=>{
+    update({...state,expanded:!state.expanded});
+    if (state.expanded) $("catalog-search").focus();
+  };
+  $("clear-choice").onclick=()=>{
+    if (state.mode==="swap") update({...initial(),mode:"results",picks:fromKey(state.prior)},true);
+    else update({...state,picks:[],prediction:""});
+  };
+  $("swap").onclick=()=>newRound(true);
+  $("restart").onclick=()=>newRound(false);
+  $("compare-cover").onclick=()=>{
+    update({...state,cover:!state.cover});
+    if (data.wide && state.cover) $("cover-match").focus({preventScroll:true});
+  };
+  document.addEventListener("keydown",event=>{
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.tagName==="INPUT") return;
+    if (event.key==="PageDown" || event.key==="ArrowRight") {
+      if (state.mode==="results") { event.preventDefault();location.assign($("to-cover").href); }
+      else if (ready()) { event.preventDefault();reveal(); }
+    }
+  });
+  window.addEventListener("hashchange",()=>{state=read();render();});
+  update(state);
+})();
+</script>
+<dialog id="demo-tensor-panel" aria-label="Language tensor"><div class="demo-tensor-bar">
+    <button type="button" id="resume-demo" autofocus>← Return to demo</button>
+    <a href="tensor-explorer/index.html#raw/q2q/f/alpha/none/gemma/simnpo/src" target="_blank" rel="noopener">Full tensor and data ↗</a>
+  </div>
+  <iframe class="demo-tensor-frame" title="Multilingual unlearning tensor" data-src="tensor-explorer/demo-tensor.html"></iframe></dialog>
+<script src="tensor-nav.js"></script>
+</body></html>

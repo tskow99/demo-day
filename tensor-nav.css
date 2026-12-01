@@ -1,0 +1,26 @@
+header.site-head { position:sticky; top:0; z-index:40; }
+.demo-tensor-link {
+  flex:none; padding:.28rem .75rem; border:1px solid #94ab9b; border-radius:6px;
+  color:#194e35; background:#fff; font:600 1rem/1.35 var(--f-ui,Arial,sans-serif); text-decoration:none;
+}
+.demo-tensor-link:hover, .demo-tensor-link[aria-current] { background:#eaf2eb; }
+.demo-tensor-shortcut { display:inline-block; margin:0; }
+@media(max-width:900px) { .demo-tensor-link { margin-left:auto; } }
+
+#demo-tensor-panel {
+  position:fixed; inset:0; box-sizing:border-box; margin:0; border:0; padding:0;
+  width:100%; max-width:none; height:100%; height:100dvh; max-height:none; background:white;
+}
+#demo-tensor-panel[open], .demo-tensor-main { display:flex; flex-direction:column; }
+#demo-tensor-panel::backdrop { background:#fff; }
+.demo-tensor-bar {
+  display:flex; justify-content:space-between; align-items:center; gap:1rem; flex:none;
+  padding:.45rem clamp(.75rem,2vw,2rem); border-bottom:1px solid #c9d4ca; background:#f7f9f6;
+  font:600 1rem/1.3 var(--f-ui,Arial,sans-serif);
+}
+.demo-tensor-bar a { color:#18563b; text-underline-offset:3px; }
+#resume-demo { font:inherit; cursor:pointer; color:white; border:1px solid #18563b; border-radius:6px; background:#18563b; padding:.45rem .8rem; }
+.demo-tensor-frame { display:block; flex:1; width:100%; height:100%; min-height:0; border:0; }
+body.demo-tensor-page { display:flex; flex-direction:column; margin:0; height:100vh; height:100dvh; }
+body.demo-tensor-page .site-head { flex:none; }
+.demo-tensor-main { flex:1; min-height:0; }
